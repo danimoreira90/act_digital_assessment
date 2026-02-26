@@ -1,12 +1,14 @@
-"""LLM-based grounding checker. Uses grounding_checker prompt; parses JSON. unsupported_ratio > 0.30 → fail."""
+"""LLM grounding checker. Uses grounding_checker prompt; JSON. unsupported_ratio > 0.30 → fail."""
 from __future__ import annotations
 
 import json
 import re
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from src.config import Settings
-from src.graph.state import CitationEntry, RetrievedChunk
+
+if TYPE_CHECKING:
+    from src.graph.state import CitationEntry, RetrievedChunk
 
 
 def _extract_json(text: str) -> dict[str, Any] | None:
@@ -37,14 +39,14 @@ def _build_user_message_from_context(
     draft_answer: str,
     context_blob: str,
 ) -> str:
-    """Build user message: CONTEXT + ANSWER TO CHECK. LLM checks claims against the provided context only."""
+    """Build user message: CONTEXT + ANSWER. LLM checks claims against context only."""
     return f"""CONTEXT:
 {context_blob or "(no context provided)"}
 
 ANSWER TO CHECK:
 {draft_answer or "(empty)"}
 
-Check each claim in the ANSWER against the CONTEXT. For each claim, determine if it is SUPPORTED (the context contains this information) or UNSUPPORTED (the context does not contain this information)."""
+Check each claim in ANSWER against CONTEXT. SUPPORTED = context has it; UNSUPPORTED = not."""
 
 
 def _build_user_message(
@@ -56,16 +58,19 @@ def _build_user_message(
     parts = ["Answer to verify:\n", draft_answer, "\n\nSource chunks:\n"]
     for i, c in enumerate(retrieved_chunks):
         ref = i + 1
-        parts.append(f"[{ref}] {c.get('source_path', '')} #{c.get('chunk_id', '')}\n")
+        path = c.get("source_path", "")
+        cid = c.get("chunk_id", "")
+        parts.append(f"[{ref}] {path} #{cid}\n")
         parts.append((c.get("text") or "")[:2000])
         parts.append("\n\n")
     parts.append("\nCitation map (ref_num -> chunk): ")
-    parts.append(json.dumps([{"ref_num": e.get("ref_num"), "chunk_id": e.get("chunk_id")} for e in citation_map]))
+    cite_list = [{"ref_num": e.get("ref_num"), "chunk_id": e.get("chunk_id")} for e in citation_map]
+    parts.append(json.dumps(cite_list))
     return "".join(parts)
 
 
 class GroundingChecker:
-    """Validates answer claims against cited chunks via LLM. Implements GroundingCheckerProtocol."""
+    """Validates draft against cited chunks via LLM. GroundingCheckerProtocol."""
 
     def __init__(
         self,
@@ -83,7 +88,7 @@ class GroundingChecker:
         draft_answer: str,
         context_blob: str,
     ) -> tuple[bool, list[str], float]:
-        """Validate grounding using CONTEXT + ANSWER. Returns (passed, safety_notes, unsupported_ratio)."""
+        """Validate grounding with CONTEXT+ANSWER. Returns (passed, notes, ratio)."""
         system_prompt = self._prompts.get("grounding_checker")
         user_message = _build_user_message_from_context(draft_answer, context_blob)
         try:

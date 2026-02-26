@@ -3,7 +3,6 @@ import re
 
 from src.graph.state import ComplianceResult, RouteDecision
 
-
 # RAG: "our" + one of these (anywhere in query)
 RAG_OUR_PAIRS = ["policy", "handbook", "guide", "benefits", "procedure"]
 # RAG: any of these (contiguous)

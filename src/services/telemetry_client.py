@@ -1,4 +1,5 @@
 """Structured logging and telemetry. Does not configure structlog (done in main.py)."""
+import contextlib
 import time
 from typing import Any
 
@@ -56,7 +57,5 @@ class TelemetryClient:
 
     def emit_metric(self, name: str, value: float, tags: dict) -> None:
         """Emit a single metric. Never raises."""
-        try:
+        with contextlib.suppress(Exception):
             logger.info("metric", name=name, value=value, **tags)
-        except Exception:
-            pass

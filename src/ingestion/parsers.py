@@ -1,5 +1,4 @@
-"""Document parsers: txt (chardet), md (markdown-it-py), pdf (pdfplumber). Implements DocumentParserProtocol."""
-import re
+"""Parsers: txt (chardet), md (markdown-it-py), pdf (pdfplumber). DocumentParserProtocol."""
 from pathlib import Path
 
 import chardet
@@ -12,7 +11,7 @@ class DocumentParser:
     """Parses txt, md, pdf. Encoding detection for txt. Graceful PDF per-page (P5)."""
 
     def parse(self, file_path: str) -> tuple[str, dict]:
-        """Parse document. Returns (extracted_text, metadata). Raises DocumentParseError on failure."""
+        """Parse document. Returns (extracted_text, metadata). Raises DocumentParseError."""
         path = Path(file_path)
         suffix = path.suffix.lower()
         if suffix not in (".txt", ".md", ".markdown", ".pdf"):
@@ -55,7 +54,7 @@ class DocumentParser:
         try:
             with pdfplumber.open(path) as pdf:
                 pages_text = []
-                for i, page in enumerate(pdf.pages):
+                for _i, page in enumerate(pdf.pages):
                     try:
                         t = page.extract_text()
                         if t:

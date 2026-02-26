@@ -1,6 +1,5 @@
 """Unit tests for BM25Index."""
 import tempfile
-from pathlib import Path
 
 import pytest
 

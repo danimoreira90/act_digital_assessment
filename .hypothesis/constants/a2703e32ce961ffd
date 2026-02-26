@@ -1,0 +1,4 @@
+# file: C:\Users\Dani\Desktop\act_digital_challenge\src\nodes\specialist.py
+# hypothesis_version: 6.151.9
+
+[1000, 'SUCCESS', 'Specialist', 'agent_calls', 'agent_name', 'answer', 'current_node', 'direct_answerer', 'draft', 'draft_len', 'ended_at', 'inputs', 'llm_generate', 'outputs', 'query_len', 'request_id', 'start', 'started_at', 'status', 'telemetry', 'timings', 'tool_name']

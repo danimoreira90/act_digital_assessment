@@ -1,7 +1,10 @@
-"""Builds <retrieved_context> blob and citation map. Respects max_tokens. Implements ContextAssemblerProtocol."""
+"""Builds context blob and citation map. Respects max_tokens. ContextAssemblerProtocol."""
 from __future__ import annotations
 
-from src.graph.state import CitationEntry, RetrievedChunk
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from src.graph.state import CitationEntry, RetrievedChunk
 
 
 def _approx_tokens(text: str) -> int:

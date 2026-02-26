@@ -1,0 +1,4 @@
+# file: C:\Users\Dani\Desktop\act_digital_challenge\src\services\grounding_checker.py
+# hypothesis_version: 6.151.9
+
+[0.0, 1.0, 2000, 2048, '\n\nSource chunks:\n', 'Answer to verify:\n', 'FABRICATED', 'UNCITED', 'UNSUPPORTED', '\\{[\\s\\S]*\\}', '```', '```json', 'chunk_id', 'claims', 'grounding_checker', 'json', 'ref_num', 'text', 'unsupported_ratio', 'verdict']

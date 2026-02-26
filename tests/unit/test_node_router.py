@@ -1,5 +1,4 @@
 """Unit tests for RouterNode."""
-import pytest
 
 from src.graph.constants import NODE_ROUTER
 from src.nodes.router import router

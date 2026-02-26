@@ -1,8 +1,6 @@
 """Unit tests for TelemetryClient."""
 import time
 
-import pytest
-
 from src.services.telemetry_client import TelemetryClient
 
 

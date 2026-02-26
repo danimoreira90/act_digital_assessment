@@ -1,0 +1,4 @@
+# file: C:\Users\Dani\Desktop\act_digital_challenge\src\nodes\grounding_check.py
+# hypothesis_version: 6.151.9
+
+[1000, 'SUCCESS', 'answer', 'citations', 'current_node', 'draft', 'grounding_passed', 'rag', 'request_id', 'retrieved_chunks', 'retry_count', 'safety_notes', 'start', 'telemetry', 'timings']

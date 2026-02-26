@@ -11,9 +11,7 @@ def normalize_input(
     normalizer: Any,
     telemetry: Any,
 ) -> dict:
-    """Reads: user_query_raw. Writes: user_query_normalized, language_detected, current_node, telemetry (timings).
-    Returns partial dict only (P1).
-    """
+    """Reads: user_query_raw. Writes: normalized, language, node, telemetry. P1."""
     request_id = state.get("request_id", "")
     span = telemetry.start_span(NODE_NORMALIZE, request_id)
     try:

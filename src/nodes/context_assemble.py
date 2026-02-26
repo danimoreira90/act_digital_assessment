@@ -12,7 +12,7 @@ def context_assemble(
     telemetry: Any,
     max_tokens: int = 3000,
 ) -> dict:
-    """Reads: rag.retrieved_chunks. Writes: rag.context_blob, rag.citations, current_node, telemetry."""
+    """Reads: rag.retrieved_chunks. Writes: rag.context_blob, rag.citations, node, telemetry."""
     request_id = state.get("request_id", "")
     span = telemetry.start_span(NODE_CONTEXT_ASSEMBLE, request_id)
     rag = state.get("rag", {}) or {}

@@ -62,8 +62,16 @@ def test_grounding_check_fails_when_unsupported_ratio_above_30(checker, mock_llm
       "overall_grounded": false,
       "unsupported_ratio": 0.67
     }"""
-    chunks = [make_chunk(), make_chunk(chunk_id="doc1.md#c2"), make_chunk(chunk_id="doc1.md#c3")]
-    citations = [_make_citation(1), _make_citation(2, "doc1.md#c2"), _make_citation(3, "doc1.md#c3")]
+    chunks = [
+        make_chunk(),
+        make_chunk(chunk_id="doc1.md#c2"),
+        make_chunk(chunk_id="doc1.md#c3"),
+    ]
+    citations = [
+        _make_citation(1),
+        _make_citation(2, "doc1.md#c2"),
+        _make_citation(3, "doc1.md#c3"),
+    ]
     passed, notes, ratio = checker.check("Claim A. Claim B. Claim C.", chunks, citations)
     assert passed is False
     assert ratio == 0.67

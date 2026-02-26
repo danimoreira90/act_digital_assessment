@@ -1,19 +1,20 @@
-"""Ingestion pipeline: parse → quality → chunk → metadata → injection scan → embed → Qdrant → SQLite → BM25."""
+"""Ingestion: parse → quality → chunk → metadata → inject scan → embed → Qdrant → SQLite → BM25."""
 from __future__ import annotations
 
 import hashlib
 import uuid
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from src.exceptions import DocumentParseError
 
-from src.ingestion.chunker import TextChunker
-from src.ingestion.index_manager import IndexManager
-from src.ingestion.metadata_enricher import MetadataEnricher
-from src.ingestion.injection_scanner import InjectionScanner
-from src.ingestion.parsers import DocumentParser
-from src.ingestion.quality_checker import QualityChecker
+if TYPE_CHECKING:
+    from src.ingestion.chunker import TextChunker
+    from src.ingestion.index_manager import IndexManager
+    from src.ingestion.injection_scanner import InjectionScanner
+    from src.ingestion.metadata_enricher import MetadataEnricher
+    from src.ingestion.parsers import DocumentParser
+    from src.ingestion.quality_checker import QualityChecker
 
 
 def _doc_hash(path: Path) -> str:
@@ -79,7 +80,7 @@ class IngestionPipeline:
             return True, "indexed 0 (all filtered)"
         vectors = self._embedding.embed_texts([c["text"] for c in to_index])
         points = []
-        for chunk, vec in zip(to_index, vectors):
+        for chunk, vec in zip(to_index, vectors, strict=False):
             cid = chunk["metadata"]["chunk_id"]
             payload = {**chunk["metadata"], "text": chunk["text"]}
             # Qdrant 1.7 server often expects integer point ids; chunk_id stays in payload
@@ -93,7 +94,12 @@ class IngestionPipeline:
         if points:
             self._qdrant.upsert(collection_name=self._collection, points=points)
         self._index.record_ingestion(
-            doc_id, source_path, doc_hash, len(to_index), "indexed", format=meta.get("format", "txt")
+            doc_id,
+            source_path,
+            doc_hash,
+            len(to_index),
+            "indexed",
+            format=meta.get("format", "txt"),
         )
         self._all_indexed_chunks.extend(to_index)
         return True, f"indexed {len(to_index)} chunks"

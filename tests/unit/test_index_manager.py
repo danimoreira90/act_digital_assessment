@@ -1,6 +1,5 @@
 """Unit tests for IndexManager."""
 import tempfile
-from pathlib import Path
 
 import pytest
 

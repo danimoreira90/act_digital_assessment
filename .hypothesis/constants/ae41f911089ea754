@@ -1,0 +1,4 @@
+# file: C:\Users\Dani\Desktop\act_digital_challenge\src\nodes\context_assemble.py
+# hypothesis_version: 6.151.9
+
+[1000, 3000, 'SUCCESS', 'citations', 'context_blob', 'current_node', 'rag', 'request_id', 'retrieved_chunks', 'start', 'telemetry', 'timings']

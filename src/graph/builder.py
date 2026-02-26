@@ -6,6 +6,7 @@ from langgraph.graph import END, START, StateGraph
 from src.graph.constants import (
     NODE_ABSTAIN,
     NODE_ANSWER_DRAFT,
+    NODE_ASK_CLARIFYING,
     NODE_COMPLIANCE,
     NODE_CONTEXT_ASSEMBLE,
     NODE_FINALIZE,
@@ -14,7 +15,6 @@ from src.graph.constants import (
     NODE_RAG_RETRIEVE,
     NODE_REFUSAL,
     NODE_ROUTER,
-    NODE_ASK_CLARIFYING,
     NODE_SPECIALIST,
     NODE_TELEMETRY,
 )
@@ -42,7 +42,7 @@ from src.nodes.telemetry_flush import telemetry_flush
 
 
 def build_graph(container: Any) -> Any:
-    """Build the LangGraph. Injects services from container into node wrappers. Entry: NODE_NORMALIZE."""
+    """Build LangGraph; inject services from container into node wrappers. Entry: NODE_NORMALIZE."""
     def get(key: str) -> Any:
         if hasattr(container, "get"):
             return container.get(key)
@@ -68,13 +68,20 @@ def build_graph(container: Any) -> Any:
         return context_assemble(state, get("telemetry"))
 
     def answer_draft_wrapper(state: GraphState) -> dict:
-        return answer_draft(state, get("answer_generator"), get("prompt_registry"), get("telemetry"))
+        return answer_draft(
+            state, get("answer_generator"), get("prompt_registry"), get("telemetry")
+        )
 
     def grounding_check_wrapper(state: GraphState) -> dict:
         return grounding_check(state, get("grounding_checker"), get("telemetry"))
 
     def finalize_wrapper(state: GraphState) -> dict:
-        return finalize(state, get("compliance_classifier"), get("refusal_generator"), get("telemetry"))
+        return finalize(
+            state,
+            get("compliance_classifier"),
+            get("refusal_generator"),
+            get("telemetry"),
+        )
 
     def ask_clarifying_wrapper(state: GraphState) -> dict:
         return ask_clarifying(state, get("prompt_registry"), get("telemetry"))

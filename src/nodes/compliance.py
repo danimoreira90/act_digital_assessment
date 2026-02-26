@@ -21,9 +21,8 @@ def compliance_gate(
     classifier: Any,
     telemetry: Any,
 ) -> dict:
-    """Reads: user_query_normalized, language_detected. Writes: compliance, current_node, telemetry (timings).
-    On exception → BLOCKED with rationale 'classifier error (fail-safe)'.
-    Returns partial dict only (P1).
+    """Reads: user_query_normalized, language_detected. Writes: compliance, current_node, telemetry.
+    On exception → BLOCKED (fail-safe). Returns partial dict only (P1).
     """
     request_id = state.get("request_id", "")
     span = telemetry.start_span(NODE_COMPLIANCE, request_id)

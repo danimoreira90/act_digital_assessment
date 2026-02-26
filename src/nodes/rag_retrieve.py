@@ -12,7 +12,7 @@ def rag_retrieve(
     telemetry: Any,
     top_k: int = 5,
 ) -> dict:
-    """Reads: user_query_normalized. Writes: rag (retrieved_chunks, retrieval_scores), current_node, telemetry."""
+    """Reads: user_query_normalized. Writes: rag (retrieved_chunks, scores), node, telemetry."""
     request_id = state.get("request_id", "")
     span = telemetry.start_span(NODE_RAG_RETRIEVE, request_id)
     query = state.get("user_query_normalized", "") or ""

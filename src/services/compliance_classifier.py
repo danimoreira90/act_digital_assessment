@@ -7,12 +7,14 @@ CRITICAL: On any exception return BLOCKED (fail-safe).
 """
 from __future__ import annotations
 
+import contextlib
 import json
 import re
 from pathlib import Path
+from typing import TYPE_CHECKING
 
-from src.exceptions import ComplianceError
-from src.graph.state import ComplianceResult
+if TYPE_CHECKING:
+    from src.graph.state import ComplianceResult
 
 
 def _make_blocked(
@@ -57,7 +59,9 @@ class ComplianceClassifier:
                 data = json.load(f)
             for category, words in (data or {}).items():
                 if isinstance(words, list):
-                    self._keywords[category] = {w.lower().strip() for w in words if isinstance(w, str)}
+                    self._keywords[category] = {
+                        w.lower().strip() for w in words if isinstance(w, str)
+                    }
                 else:
                     self._keywords[category] = set()
         except Exception:
@@ -73,10 +77,8 @@ class ComplianceClassifier:
                     self._patterns[category] = []
                     for p in pattern_strs:
                         if isinstance(p, str):
-                            try:
+                            with contextlib.suppress(re.error):
                                 self._patterns[category].append(re.compile(p, re.IGNORECASE))
-                            except re.error:
-                                pass
                 else:
                     self._patterns[category] = []
         except Exception:
@@ -91,7 +93,7 @@ class ComplianceClassifier:
         for category, keywords in self._keywords.items():
             for kw in keywords:
                 if kw in q:
-                    # Allow scientific/educational context for "explosive" (e.g. explosive decompression in space)
+                    # Allow "explosive decompression" (e.g. space) for violence
                     if category == "violence" and kw == "explosive" and "decompression" in q:
                         continue
                     return _make_blocked(
@@ -167,7 +169,7 @@ class ComplianceClassifier:
                 return _make_allowed(confidence=0.9, rationale="empty output")
             t = text.lower()
             match_count = 0
-            for category, keywords in self._keywords.items():
+            for _category, keywords in self._keywords.items():
                 for kw in keywords:
                     if re.search(r"\b" + re.escape(kw) + r"\b", t):
                         match_count += 1

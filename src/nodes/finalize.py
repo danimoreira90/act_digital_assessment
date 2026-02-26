@@ -47,7 +47,9 @@ def finalize(
     # 2) Output compliance scan: exact keywords only, 2+ matches (3+ if query passed)
     query_passed = (state.get("compliance") or {}).get("decision") == "ALLOWED"
     try:
-        output_result = compliance_classifier.output_scan(draft, query_passed_compliance=query_passed)
+        output_result = compliance_classifier.output_scan(
+            draft, query_passed_compliance=query_passed
+        )
     except Exception:
         output_result = {"decision": "BLOCKED", "categories": ["generic"]}
 
@@ -58,7 +60,7 @@ def finalize(
 
     # 4) Append safety_notes to response if any
     if safety_notes:
-        final_text = final_text.rstrip() + "\n\n" + "\n".join(f"- " + n for n in safety_notes)
+        final_text = final_text.rstrip() + "\n\n" + "\n".join("- " + n for n in safety_notes)
 
     answer["final"] = final_text
     answer["citations"] = final_citations

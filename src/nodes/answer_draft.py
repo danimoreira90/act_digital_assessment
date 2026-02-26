@@ -1,6 +1,6 @@
 """AnswerDraftNode: generates draft answer via LLM (direct or grounded)."""
 import time
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Any
 
 from src.graph.constants import NODE_ANSWER_DRAFT
@@ -41,7 +41,7 @@ def answer_draft(
     duration_ms = (time.time() - span["start"]) * 1000
     telemetry.end_span(span, "SUCCESS")
 
-    now = datetime.now(timezone.utc).isoformat()
+    now = datetime.now(UTC).isoformat()
     agent_calls = list(state.get("agent_calls", []) or [])
     agent_calls.append({
         "agent_name": "AnswerDraft",

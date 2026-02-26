@@ -5,7 +5,6 @@ from typing import Any
 from src.graph.constants import NODE_ABSTAIN
 from src.graph.state import GraphState
 
-
 ABSTAIN_MESSAGE = (
     "I don't have enough information to answer that question with confidence. "
     "Please try rephrasing or ask about a specific document or policy."

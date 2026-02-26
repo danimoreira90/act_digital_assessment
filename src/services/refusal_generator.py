@@ -22,7 +22,7 @@ class RefusalGenerator:
     def generate_refusal(
         self, categories: list[str], query_summary: str | None = None
     ) -> str:
-        """Generate refusal from template. Uses first category for specific template; fallback generic."""
+        """Generate refusal from template. First category for specific; else generic."""
         template_name = GENERIC_TEMPLATE
         if categories:
             first = categories[0].lower()

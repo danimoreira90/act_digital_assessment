@@ -27,7 +27,7 @@ def test_chunk_size_within_bounds(chunker: TextChunker) -> None:
 
 
 def test_no_information_loss(chunker: TextChunker) -> None:
-    """Every word from original appears in joined chunks (no silent drops). Overlap may duplicate."""
+    """Every word from original appears in joined chunks. Overlap may duplicate."""
     text = "First sentence. Second sentence. Third sentence. " + " ".join(["x"] * 600)
     result = chunker.chunk(text, {})
     joined = " ".join(c["text"] for c in result)

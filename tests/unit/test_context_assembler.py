@@ -1,8 +1,6 @@
 """Unit tests for ContextAssembler."""
-import pytest
 
 from src.services.context_assembler import ContextAssembler, assemble
-from tests.conftest import make_chunk
 
 
 def test_assemble_empty_returns_empty() -> None:
@@ -43,9 +41,10 @@ def test_assemble_builds_numbered_refs() -> None:
 def test_assemble_respects_max_tokens() -> None:
     """Stops adding chunks when max_tokens would be exceeded."""
     long_text = "word " * 500
+    base = {"source_path": "a", "page": None, "heading": ""}
     chunks = [
-        {"chunk_id": "a#c0", "source_path": "a", "page": None, "heading": "", "text": long_text, "score": 1.0},
-        {"chunk_id": "a#c1", "source_path": "a", "page": None, "heading": "", "text": long_text, "score": 0.9},
+        {**base, "chunk_id": "a#c0", "text": long_text, "score": 1.0},
+        {**base, "chunk_id": "a#c1", "text": long_text, "score": 0.9},
     ]
     blob, citations = assemble(chunks, max_tokens=200)
     assert _approx_tokens(blob) <= 250
@@ -59,6 +58,10 @@ def _approx_tokens(text: str) -> int:
 def test_context_assembler_class() -> None:
     """ContextAssembler.assemble delegates to assemble()."""
     a = ContextAssembler()
-    blob, cites = a.assemble([{"chunk_id": "x", "source_path": "p", "page": None, "heading": "H", "text": "Hi", "score": 0.5}])
+    one = {
+        "chunk_id": "x", "source_path": "p", "page": None,
+        "heading": "H", "text": "Hi", "score": 0.5,
+    }
+    blob, cites = a.assemble([one])
     assert "Hi" in blob
     assert len(cites) == 1

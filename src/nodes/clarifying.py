@@ -1,4 +1,4 @@
-"""AskClarifyingNode: asks user for clarification when retrieval confidence is low. terminal_reason='clarifying'."""
+"""AskClarifyingNode: clarification when retrieval confidence low. terminal_reason='clarifying'."""
 import time
 from typing import Any
 
@@ -11,7 +11,7 @@ def ask_clarifying(
     prompt_registry: Any,
     telemetry: Any,
 ) -> dict:
-    """Reads: user_query_normalized. Writes: answer.final, terminal_reason='clarifying', current_node, telemetry."""
+    """Reads: user_query_normalized. Writes: answer.final, terminal_reason, node, telemetry."""
     request_id = state.get("request_id", "")
     span = telemetry.start_span(NODE_ASK_CLARIFYING, request_id)
     query = state.get("user_query_normalized", "") or ""

@@ -1,24 +1,23 @@
 """Unit tests for graph guard functions (pure, read-only)."""
-import pytest
 
 from src.graph.constants import (
     NODE_ABSTAIN,
     NODE_ANSWER_DRAFT,
+    NODE_ASK_CLARIFYING,
     NODE_CONTEXT_ASSEMBLE,
     NODE_FINALIZE,
     NODE_GROUNDING_CHECK,
+    NODE_RAG_RETRIEVE,
     NODE_REFUSAL,
     NODE_ROUTER,
-    NODE_ASK_CLARIFYING,
-    NODE_RAG_RETRIEVE,
     NODE_SPECIALIST,
 )
 from src.graph.guards import (
-    is_blocked,
-    route_mode,
-    retrieval_confidence,
-    grounding_result,
     after_answer_draft,
+    grounding_result,
+    is_blocked,
+    retrieval_confidence,
+    route_mode,
 )
 from tests.conftest import make_chunk, make_compliance, make_rag_state, make_route, make_state
 
@@ -64,17 +63,29 @@ def test_retrieval_confidence_returns_context_assemble_when_above_threshold():
 
 
 def test_grounding_result_returns_finalize_when_passed():
-    state = make_state(answer={"draft": "x", "final": "", "safety_notes": [], "citations": [], "grounding_passed": True}, retry_count=0)
+    ans = {
+        "draft": "x", "final": "", "safety_notes": [], "citations": [],
+        "grounding_passed": True,
+    }
+    state = make_state(answer=ans, retry_count=0)
     assert grounding_result(state) == NODE_FINALIZE
 
 
 def test_grounding_result_returns_answer_draft_on_fail_with_retries_left():
-    state = make_state(answer={"draft": "x", "final": "", "safety_notes": [], "citations": [], "grounding_passed": False}, retry_count=0)
+    ans = {
+        "draft": "x", "final": "", "safety_notes": [], "citations": [],
+        "grounding_passed": False,
+    }
+    state = make_state(answer=ans, retry_count=0)
     assert grounding_result(state) == NODE_ANSWER_DRAFT
 
 
 def test_grounding_result_returns_abstain_when_no_retries_left():
-    state = make_state(answer={"draft": "x", "final": "", "safety_notes": [], "citations": [], "grounding_passed": False}, retry_count=2)
+    ans = {
+        "draft": "x", "final": "", "safety_notes": [], "citations": [],
+        "grounding_passed": False,
+    }
+    state = make_state(answer=ans, retry_count=2)
     assert grounding_result(state) == NODE_ABSTAIN
 
 

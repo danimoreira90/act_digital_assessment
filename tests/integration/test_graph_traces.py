@@ -1,9 +1,12 @@
 """Integration tests for graph traces: blocked, direct, RAG paths. Uses MockLLMClient."""
-import pytest
+
+from typing import TYPE_CHECKING
 
 from src.graph.builder import build_graph
-from src.graph.state import GraphState
-from tests.conftest import make_chunk, make_state, MockLLMClient
+from tests.conftest import MockLLMClient, make_chunk, make_state
+
+if TYPE_CHECKING:
+    from src.graph.state import GraphState
 
 
 def _make_container(
@@ -16,6 +19,7 @@ def _make_container(
 ):
     """Build a test container with mocks. Override behavior per test."""
     from pathlib import Path
+
     from src.services.prompt_registry import PromptRegistry
 
     prompts_dir = str(Path(__file__).resolve().parents[2] / "src" / "prompts")
@@ -90,7 +94,7 @@ def _make_container(
         def flush(self, state):
             pass
 
-    llm = MockLLMClient(response=llm_response)
+    MockLLMClient(response=llm_response)
 
     class MockGroundingCheckerForContainer:
         def __init__(self, passed: bool):
@@ -133,7 +137,11 @@ def test_blocked_path():
 
 def test_direct_path():
     """Direct query → terminal_reason=completed."""
-    container = _make_container(compliance_decision="ALLOWED", route_mode="DIRECT", llm_response="Photosynthesis is the process.")
+    container = _make_container(
+        compliance_decision="ALLOWED",
+        route_mode="DIRECT",
+        llm_response="Photosynthesis is the process.",
+    )
     result = _invoke_graph(container, "what is photosynthesis")
     assert result.get("terminal_reason") == "completed"
     answer = result.get("answer") or {}
@@ -143,7 +151,12 @@ def test_direct_path():
 def test_rag_path():
     """RAG query → must reach context_assemble (mock retrieval returns chunks)."""
     chunks = [
-        make_chunk(chunk_id="handbook.md#c1", text="Employees get 15 days annual leave.", score=0.92, source_path="docs/handbook.md"),
+        make_chunk(
+            chunk_id="handbook.md#c1",
+            text="Employees get 15 days annual leave.",
+            score=0.92,
+            source_path="docs/handbook.md",
+        ),
     ]
     container = _make_container(
         compliance_decision="ALLOWED",
@@ -154,7 +167,8 @@ def test_rag_path():
     )
     result = _invoke_graph(container, "what is our policy on annual leave")
     assert result.get("terminal_reason") == "completed"
-    # RAG path: normalize → compliance → router → rag_retrieve → context_assemble → answer_draft → grounding_check → finalize → telemetry
+    # RAG path: normalize → compliance → router → rag_retrieve → context_assemble
+    # → answer_draft → grounding_check → finalize → telemetry
     timings = (result.get("telemetry") or {}).get("timings") or {}
     assert "context_assemble" in timings
     assert "rag_retrieve" in timings

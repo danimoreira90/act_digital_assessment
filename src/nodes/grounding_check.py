@@ -1,4 +1,4 @@
-"""GroundingCheckNode: validates answer claims against cited chunks. Pass → grounding_passed=True; fail → retry_count++."""
+"""GroundingCheckNode: validates draft vs cited chunks. Pass/fail → grounding_passed, retries."""
 import time
 from typing import Any
 
@@ -11,7 +11,7 @@ def grounding_check(
     grounding_checker: Any,
     telemetry: Any,
 ) -> dict:
-    """Reads: answer.draft, rag.context_blob, rag.citations. Writes: answer.grounding_passed, answer.safety_notes, retry_count, current_node, telemetry."""
+    """Reads: draft, context_blob, citations. Writes: grounding_passed, safety_notes, retries."""
     request_id = state.get("request_id", "")
     span = telemetry.start_span(NODE_GROUNDING_CHECK, request_id)
     answer = dict(state.get("answer", {}) or {})

@@ -1,5 +1,4 @@
 """Unit tests for AnswerGenerator. Mock LLM client."""
-import pytest
 
 from src.services.answer_generator import AnswerGenerator
 from src.services.prompt_registry import PromptRegistry

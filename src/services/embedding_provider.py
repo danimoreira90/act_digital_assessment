@@ -1,4 +1,4 @@
-"""Sentence-transformers embedding provider. Load model ONCE (P4). Implements EmbeddingProviderProtocol."""
+"""Sentence-transformers embedding. Load model once. EmbeddingProviderProtocol."""
 from __future__ import annotations
 
 from sentence_transformers import SentenceTransformer

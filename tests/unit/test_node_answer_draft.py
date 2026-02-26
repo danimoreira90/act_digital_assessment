@@ -1,5 +1,4 @@
 """Unit tests for AnswerDraftNode."""
-import pytest
 
 from src.graph.constants import NODE_ANSWER_DRAFT
 from src.nodes.answer_draft import answer_draft

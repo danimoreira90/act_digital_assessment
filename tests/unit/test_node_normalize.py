@@ -1,5 +1,4 @@
 """Unit tests for NormalizeInputNode."""
-import pytest
 
 from src.graph.constants import NODE_NORMALIZE
 from src.nodes.normalize import normalize_input

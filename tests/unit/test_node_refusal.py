@@ -1,5 +1,4 @@
 """Unit tests for RefusalNode."""
-import pytest
 
 from src.graph.constants import NODE_REFUSAL
 from src.nodes.refusal import refusal_node

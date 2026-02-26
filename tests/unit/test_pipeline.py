@@ -1,4 +1,6 @@
 """Unit tests for IngestionPipeline. Mock Qdrant and embedding."""
+import os
+import tempfile
 from pathlib import Path
 from unittest.mock import MagicMock
 
@@ -12,8 +14,6 @@ from src.ingestion.parsers import DocumentParser
 from src.ingestion.pipeline import IngestionPipeline
 from src.ingestion.quality_checker import QualityChecker
 from src.services.bm25_index import BM25Index
-import tempfile
-import os
 
 
 @pytest.fixture

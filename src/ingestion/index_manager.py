@@ -2,8 +2,8 @@
 from __future__ import annotations
 
 import sqlite3
+from datetime import UTC
 from pathlib import Path
-
 
 _SCHEMA = """
 CREATE TABLE IF NOT EXISTS documents (
@@ -61,14 +61,15 @@ class IndexManager:
         error_msg: str | None = None,
     ) -> None:
         """INSERT OR REPLACE into documents."""
-        from datetime import datetime, timezone
+        from datetime import datetime
 
-        now = datetime.now(timezone.utc).isoformat()
+        now = datetime.now(UTC).isoformat()
         with self._conn() as conn:
             conn.execute(
                 """
                 INSERT OR REPLACE INTO documents
-                (doc_id, source_path, doc_hash, chunk_count, status, format, file_size, created_at, updated_at, error_msg)
+                (doc_id, source_path, doc_hash, chunk_count, status, format,
+                 file_size, created_at, updated_at, error_msg)
                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """,
                 (

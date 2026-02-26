@@ -45,6 +45,6 @@ class BM25Index:
             return []
         tokenized = query.lower().split()
         scores = self._bm25.get_scores(tokenized)
-        scored = list(zip(self._chunk_ids, scores))
+        scored = list(zip(self._chunk_ids, scores, strict=False))
         scored.sort(key=lambda x: x[1], reverse=True)
         return scored[:top_n]

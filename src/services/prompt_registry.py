@@ -1,4 +1,5 @@
-"""Loads and serves versioned prompt templates from files. Implements PromptRegistryProtocol."""
+"""Loads versioned prompt templates from files. PromptRegistryProtocol."""
+import contextlib
 from pathlib import Path
 from string import Template
 
@@ -22,10 +23,8 @@ class PromptRegistry:
         prompts_map = data.get("prompts") or {}
         for name, rel_path in prompts_map.items():
             path = self._prompts_dir / rel_path
-            try:
+            with contextlib.suppress(OSError):
                 self._prompts[name] = path.read_text(encoding="utf-8")
-            except OSError:
-                pass  # skip missing files; test_all_registry_entries_have_files will catch
 
     def get(self, name: str) -> str:
         """Get raw template text by name. Raises KeyError if not found."""
@@ -34,7 +33,7 @@ class PromptRegistry:
         return self._prompts[name]
 
     def render(self, name: str, **variables: str) -> str:
-        """Get template and substitute $variable placeholders via string.Template (not .format())."""
+        """Get template and substitute $variable placeholders via string.Template."""
         template = self.get(name)
         return Template(template).substitute(**variables)
 

@@ -1,0 +1,4 @@
+# file: C:\Users\Dani\Desktop\act_digital_challenge\src\nodes\answer_draft.py
+# hypothesis_version: 6.151.9
+
+[1000, 'AnswerDraft', 'DIRECT', 'RAG', 'SUCCESS', 'agent_calls', 'agent_name', 'answer', 'citations', 'context_blob', 'direct_answerer', 'draft', 'draft_len', 'ended_at', 'inputs', 'llm_generate', 'mode', 'outputs', 'query_len', 'rag', 'rag_answerer', 'request_id', 'route', 'start', 'started_at', 'status', 'telemetry', 'timings', 'tool_name']

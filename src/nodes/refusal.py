@@ -11,9 +11,7 @@ def refusal_node(
     refusal_gen: Any,
     telemetry: Any,
 ) -> dict:
-    """Reads: compliance.categories. Writes: answer.final, terminal_reason='blocked', current_node, telemetry (timings).
-    Returns partial dict only (P1).
-    """
+    """Reads: compliance.categories. Writes: answer.final, terminal_reason, node. P1."""
     request_id = state.get("request_id", "")
     span = telemetry.start_span(NODE_REFUSAL, request_id)
     compliance = state.get("compliance", {})

@@ -9,10 +9,10 @@ import structlog
 from fastapi import FastAPI
 from pydantic import BaseModel, Field
 
+from src.config import Settings
 from src.dependencies import ServiceContainer
 from src.graph.builder import build_graph
 from src.graph.state import create_initial_state
-from src.config import Settings
 
 # P9: Configure structlog ONCE at startup. Never configure it anywhere else.
 structlog.configure(

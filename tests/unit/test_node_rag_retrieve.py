@@ -1,8 +1,6 @@
 """Unit tests for RAGRetrieveNode."""
 from unittest.mock import MagicMock
 
-import pytest
-
 from src.graph.constants import NODE_RAG_RETRIEVE
 from src.nodes.rag_retrieve import rag_retrieve
 from src.services.telemetry_client import TelemetryClient

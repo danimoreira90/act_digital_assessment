@@ -1,0 +1,4 @@
+# file: C:\Users\Dani\Desktop\act_digital_challenge\src\dependencies.py
+# hypothesis_version: 6.151.9
+
+['data', 'data/bm25_index.pkl', 'prompts']

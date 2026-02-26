@@ -2,13 +2,13 @@
 from src.graph.constants import (
     NODE_ABSTAIN,
     NODE_ANSWER_DRAFT,
+    NODE_ASK_CLARIFYING,
     NODE_CONTEXT_ASSEMBLE,
     NODE_FINALIZE,
     NODE_GROUNDING_CHECK,
+    NODE_RAG_RETRIEVE,
     NODE_REFUSAL,
     NODE_ROUTER,
-    NODE_ASK_CLARIFYING,
-    NODE_RAG_RETRIEVE,
     NODE_SPECIALIST,
 )
 from src.graph.state import GraphState
@@ -65,7 +65,7 @@ def after_answer_draft(state: GraphState) -> str:
 
 
 def grounding_result(state: GraphState) -> str:
-    """After grounding_check: pass → finalize; fail + retries left → answer_draft; else abstain. Pure."""
+    """After grounding_check: pass→finalize; fail+retries→answer_draft; else abstain. Pure."""
     answer = state.get("answer") or {}
     if answer.get("grounding_passed") is True:
         return NODE_FINALIZE

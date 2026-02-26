@@ -2,6 +2,7 @@
 import base64
 import codecs
 import concurrent.futures
+import contextlib
 import json
 import re
 from pathlib import Path
@@ -68,7 +69,7 @@ class Normalizer:
             p = self._data_dir / "emoji_map.json"
             with open(p, encoding="utf-8") as f:
                 self._emoji_map = json.load(f)
-            # Sort by key length descending so longer emoji (e.g. with variation selector) match first
+            # Sort by key length descending so longer emoji match first
             self._emoji_map = dict(
                 sorted(self._emoji_map.items(), key=lambda x: -len(x[0]))
             )
@@ -133,10 +134,8 @@ class Normalizer:
             pass
 
         # 5. URL-decode
-        try:
+        with contextlib.suppress(Exception):
             text = unquote(text)
-        except Exception:
-            pass
 
         # 6. Zero-width strip
         try:

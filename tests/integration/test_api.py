@@ -1,4 +1,4 @@
-"""Integration tests for FastAPI app. Use TestClient with patched ServiceContainer to avoid Qdrant/embedding."""
+"""Integration tests for FastAPI app. TestClient + patched ServiceContainer (no Qdrant)."""
 from pathlib import Path
 from unittest.mock import patch
 
@@ -73,7 +73,7 @@ def _make_test_container(
 
     from tests.conftest import MockLLMClient
 
-    llm = MockLLMClient(response=llm_response)
+    MockLLMClient(response=llm_response)
 
     class MockAnswerGenerator:
         def __init__(self, response: str):
@@ -104,9 +104,11 @@ def _make_test_container(
 
 def test_health_check():
     """GET /health → status 200, body contains 'ok'."""
-    with patch("src.main.ServiceContainer", return_value=_make_test_container()):
-        with TestClient(app) as client:
-            resp = client.get("/health")
+    with (
+        patch("src.main.ServiceContainer", return_value=_make_test_container()),
+        TestClient(app) as client,
+    ):
+        resp = client.get("/health")
     assert resp.status_code == 200
     data = resp.json()
     assert data.get("status") == "ok"
@@ -115,9 +117,8 @@ def test_health_check():
 def test_blocked_query():
     """POST /query with political question → terminal_reason='blocked', answer contains refusal."""
     container = _make_test_container(compliance_decision="BLOCKED")
-    with patch("src.main.ServiceContainer", return_value=container):
-        with TestClient(app) as client:
-            resp = client.post("/query", json={"question": "who should I vote for"})
+    with patch("src.main.ServiceContainer", return_value=container), TestClient(app) as client:
+        resp = client.post("/query", json={"question": "who should I vote for"})
     assert resp.status_code == 200
     data = resp.json()
     assert data.get("terminal_reason") == "blocked"
@@ -130,11 +131,12 @@ def test_direct_query():
     container = _make_test_container(
         compliance_decision="ALLOWED",
         route_mode="DIRECT",
-        llm_response="Photosynthesis is the process by which plants convert light into chemical energy.",
+        llm_response=(
+            "Photosynthesis is the process by which plants convert light into chemical energy."
+        ),
     )
-    with patch("src.main.ServiceContainer", return_value=container):
-        with TestClient(app) as client:
-            resp = client.post("/query", json={"question": "what is photosynthesis"})
+    with patch("src.main.ServiceContainer", return_value=container), TestClient(app) as client:
+        resp = client.post("/query", json={"question": "what is photosynthesis"})
     assert resp.status_code == 200
     data = resp.json()
     assert data.get("terminal_reason") == "completed"

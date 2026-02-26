@@ -3,7 +3,8 @@
 Mirrors docs/contracts/interfaces.py. All nodes read/write only their declared fields.
 """
 from __future__ import annotations
-from typing import Literal, Optional, TypedDict
+
+from typing import Literal, TypedDict
 
 
 class ComplianceResult(TypedDict):
@@ -19,7 +20,7 @@ class RouteDecision(TypedDict):
     """Routing decision for an allowed query."""
     mode: Literal["DIRECT", "RAG", "SPECIALIST"]
     reason: str
-    specialist_name: Optional[str]
+    specialist_name: str | None
 
 
 class RetrievedChunk(TypedDict):
@@ -27,8 +28,8 @@ class RetrievedChunk(TypedDict):
     chunk_id: str
     doc_id: str
     source_path: str
-    page: Optional[int]
-    heading: Optional[str]
+    page: int | None
+    heading: str | None
     text: str
     score: float
     metadata: dict
@@ -39,8 +40,8 @@ class CitationEntry(TypedDict):
     ref_num: int
     chunk_id: str
     source_path: str
-    page: Optional[int]
-    heading: Optional[str]
+    page: int | None
+    heading: str | None
     score: float
 
 

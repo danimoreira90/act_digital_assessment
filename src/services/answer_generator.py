@@ -1,7 +1,10 @@
 """LLM-based answer generation. Uses PromptRegistry. Implements AnswerGeneratorProtocol."""
 from __future__ import annotations
 
-from src.graph.state import CitationEntry
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from src.graph.state import CitationEntry
 
 
 class AnswerGenerator:

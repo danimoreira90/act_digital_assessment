@@ -2,7 +2,6 @@
 import re
 from typing import Literal
 
-
 MOJIBAKE_PATTERNS = [
     r"Ã[\x80-\xBF]",
     r"Â[\x80-\xBF]",

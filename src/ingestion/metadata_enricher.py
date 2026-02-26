@@ -2,11 +2,8 @@
 from __future__ import annotations
 
 import re
-from datetime import datetime, timezone
-from typing import TYPE_CHECKING, Any
-
-if TYPE_CHECKING:
-    from src.ingestion.injection_scanner import InjectionScanner
+from datetime import UTC, datetime
+from typing import Any
 
 PII_PATTERNS = {
     "email": re.compile(r"[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}"),
@@ -56,7 +53,7 @@ class MetadataEnricher:
                 if any(kw in low for kw in keywords):
                     policy_tags.append(tag)
             injection_risk = injection_scanner.scan(text)
-            created_at = datetime.now(timezone.utc).isoformat()
+            created_at = datetime.now(UTC).isoformat()
             metadata: dict = {
                 "doc_id": doc_id,
                 "chunk_id": chunk_id,

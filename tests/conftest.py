@@ -1,15 +1,15 @@
 """Shared test fixtures for the entire test suite."""
 import pytest
+
 from src.graph.state import (
-    GraphState,
-    ComplianceResult,
-    RouteDecision,
-    RAGState,
     AnswerState,
-    TelemetryState,
-    RetrievedChunk,
     CitationEntry,
-    AgentCall,
+    ComplianceResult,
+    GraphState,
+    RAGState,
+    RetrievedChunk,
+    RouteDecision,
+    TelemetryState,
 )
 
 
@@ -190,7 +190,13 @@ class MockQdrantClient:
     def __init__(self, results: list[dict] | None = None):
         self._results = results or []
 
-    def search(self, collection_name: str, query_vector: list[float], limit: int, **kwargs: object) -> list:
+    def search(
+        self,
+        collection_name: str,
+        query_vector: list[float],
+        limit: int,
+        **kwargs: object,
+    ) -> list:
         return self._results[:limit]
 
 
@@ -223,7 +229,10 @@ def frozen_state():
                     heading="Leave Policy",
                 )
             ],
-            context_blob="[1] Source: docs/handbook.md\nEmployees are entitled to 15 days of annual leave.",
+            context_blob=(
+                "[1] Source: docs/handbook.md\n"
+                "Employees are entitled to 15 days of annual leave."
+            ),
             citations=[
                 CitationEntry(
                     ref_num=1,

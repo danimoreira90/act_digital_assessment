@@ -1,5 +1,4 @@
 """Unit tests for FinalizeAnswerNode."""
-import pytest
 
 from src.graph.constants import NODE_FINALIZE
 from src.nodes.finalize import finalize

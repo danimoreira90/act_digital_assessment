@@ -1,6 +1,6 @@
 """SpecialistAgentNode: DocQA, PolicyExplainer, or Summarizer. MVP: uses direct answerer."""
 import time
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Any
 
 from src.graph.constants import NODE_SPECIALIST
@@ -13,7 +13,7 @@ def specialist(
     prompt_registry: Any,
     telemetry: Any,
 ) -> dict:
-    """Reads: user_query_normalized, route. Writes: answer.draft, agent_calls, telemetry. MVP: direct answer."""
+    """Reads: user_query_normalized, route. Writes: draft, agent_calls, telemetry. MVP direct."""
     request_id = state.get("request_id", "")
     span = telemetry.start_span(NODE_SPECIALIST, request_id)
     query = state.get("user_query_normalized", "") or ""
@@ -23,7 +23,7 @@ def specialist(
     duration_ms = (time.time() - span["start"]) * 1000
     telemetry.end_span(span, "SUCCESS")
 
-    now = datetime.now(timezone.utc).isoformat()
+    now = datetime.now(UTC).isoformat()
     agent_calls = list(state.get("agent_calls", []) or [])
     agent_calls.append({
         "agent_name": "Specialist",

@@ -1,0 +1,4 @@
+# file: C:\Users\Dani\Desktop\act_digital_challenge\src\ingestion\parsers.py
+# hypothesis_version: 6.151.9
+
+['.markdown', '.md', '.pdf', '.txt', '<[^>]+>', 'ISO-8859-1', 'ISO-8859-2', '\\s+', 'cp1252', 'encoding', 'format', 'md', 'page_count', 'pdf', 'replace', 'txt', 'utf-8']

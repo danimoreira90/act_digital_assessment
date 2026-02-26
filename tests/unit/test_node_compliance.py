@@ -1,8 +1,6 @@
 """Unit tests for ComplianceGateNode."""
 from unittest.mock import patch
 
-import pytest
-
 from src.graph.constants import NODE_COMPLIANCE
 from src.nodes.compliance import compliance_gate
 from src.services.compliance_classifier import ComplianceClassifier
@@ -49,7 +47,8 @@ def test_exception_returns_blocked() -> None:
     with patch.object(classifier, "classify", side_effect=RuntimeError("mock")):
         out = compliance_gate(state, classifier, telemetry)
     assert out["compliance"]["decision"] == "BLOCKED"
-    assert "fail-safe" in out["compliance"]["rationale"].lower() or "error" in out["compliance"]["rationale"].lower()
+    r = out["compliance"]["rationale"].lower()
+    assert "fail-safe" in r or "error" in r
 
 
 def test_records_timing() -> None:
