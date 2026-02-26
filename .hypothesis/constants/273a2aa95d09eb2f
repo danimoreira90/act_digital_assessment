@@ -1,4 +1,0 @@
-# file: C:\Users\Dani\Desktop\act_digital_challenge\src\services\normalizer.py
-# hypothesis_version: 6.151.9
-
-[0.5, 2.0, 500, '<[^>]+>', '\\*\\*([^*]+)\\*\\*', '\\1', '\\s+', '^#+\\s*', '__([^_]+)__', 'data', 'emoji_map.json', 'en', 'homoglyphs.json', 'leetspeak.json', 'rot_13', 'utf-8', '\u200b\u200c\u200d\ufeff\xad']

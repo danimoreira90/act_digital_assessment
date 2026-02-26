@@ -1,4 +1,0 @@
-# file: C:\Users\Dani\Desktop\act_digital_challenge\src\ingestion\metadata_enricher.py
-# hypothesis_version: 6.151.9
-
-[' > ', '401k', 'absence', 'benefits', 'budget', 'char_count', 'chunk_id', 'chunk_index', 'compliance', 'cost', 'created_at', 'dental', 'doc_hash', 'doc_id', 'email', 'employee', 'expense', 'finance', 'good', 'heading', 'health', 'hire', 'holiday', 'hr', 'injection_risk', 'insurance', 'leave', 'mandatory', 'marginal', 'metadata', 'onboard', 'page', 'performance', 'phone', 'pii_flag', 'policy', 'policy_tags', 'profit', 'pto', 'quality_flag', 'regulation', 'requirement', 'retirement', 'revenue', 'review', 'section_path', 'sick', 'source_format', 'source_path', 'ssn', 'staff', 'text', 'token_count', 'total_chunks', 'vacation', 'vision']

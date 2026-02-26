@@ -1,4 +1,0 @@
-# file: C:\Users\Dani\Desktop\act_digital_challenge\src\services\llm_client.py
-# hypothesis_version: 6.151.9
-
-[0.0, 200, 500, 600, 1024, '/', '2023-06-01', 'LLM request failed', 'anthropic-version', 'application/json', 'content', 'content-type', 'json', 'max_tokens', 'messages', 'model', 'role', 'system', 'temperature', 'text', 'timeout', 'type', 'user', 'x-api-key']

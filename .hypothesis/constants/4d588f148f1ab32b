@@ -1,4 +1,0 @@
-# file: C:\Users\Dani\Desktop\act_digital_challenge\src\ingestion\injection_scanner.py
-# hypothesis_version: 6.151.9
-
-['<</?SYS>>', '\\[/?INST\\]', '^system\\s*:', 'you\\s+are\\s+now\\s+']

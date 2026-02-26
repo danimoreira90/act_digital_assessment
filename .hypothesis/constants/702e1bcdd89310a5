@@ -1,4 +1,0 @@
-# file: C:\Users\Dani\Desktop\act_digital_challenge\src\graph\state.py
-# hypothesis_version: 6.151.9
-
-[0.0, 'ALLOWED', 'BLOCKED', 'DIRECT', 'FAILURE', 'RAG', 'SPECIALIST', 'SUCCESS', 'TIMEOUT', 'abstained', 'blocked', 'clarifying', 'completed', 'completion_tokens', 'error', 'prompt_tokens']

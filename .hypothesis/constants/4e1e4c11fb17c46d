@@ -1,4 +1,0 @@
-# file: C:\Users\Dani\Desktop\act_digital_challenge\src\nodes\rag_retrieve.py
-# hypothesis_version: 6.151.9
-
-[0.0, 1000, 'SUCCESS', 'citations', 'context_blob', 'current_node', 'filters', 'query', 'rag', 'request_id', 'retrieval_scores', 'retrieved_chunks', 'score', 'similarity', 'start', 'telemetry', 'timings']

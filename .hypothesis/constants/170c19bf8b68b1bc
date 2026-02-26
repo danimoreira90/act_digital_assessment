@@ -1,4 +1,0 @@
-# file: C:\Users\Dani\Desktop\act_digital_challenge\src\graph\constants.py
-# hypothesis_version: 6.151.9
-
-['abstain', 'answer_draft', 'ask_clarifying', 'compliance', 'context_assemble', 'finalize', 'grounding_check', 'normalize', 'rag_retrieve', 'refusal', 'router', 'specialist', 'telemetry']

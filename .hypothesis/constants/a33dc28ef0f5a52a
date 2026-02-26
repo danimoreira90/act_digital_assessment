@@ -1,4 +1,0 @@
-# file: C:\Users\Dani\Desktop\act_digital_challenge\src\graph\builder.py
-# hypothesis_version: 6.151.9
-
-['answer_generator', 'get', 'grounding_checker', 'normalizer', 'prompt_registry', 'refusal_generator', 'retrieval', 'router_service', 'telemetry']

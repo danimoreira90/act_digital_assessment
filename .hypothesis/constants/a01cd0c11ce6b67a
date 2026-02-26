@@ -1,4 +1,0 @@
-# file: C:\Users\Dani\Desktop\act_digital_challenge\src\nodes\finalize.py
-# hypothesis_version: 6.151.9
-
-[1000, 'ALLOWED', 'BLOCKED', 'RAG', 'SUCCESS', 'answer', 'categories', 'chunk_id', 'citations', 'completed', 'compliance', 'current_node', 'decision', 'draft', 'final', 'generic', 'heading', 'mode', 'page', 'rag', 'ref_num', 'request_id', 'route', 'safety_notes', 'score', 'source_path', 'start', 'telemetry', 'terminal_reason', 'timings']

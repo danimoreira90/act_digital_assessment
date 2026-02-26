@@ -1,4 +1,0 @@
-# file: C:\Users\Dani\Desktop\act_digital_challenge\src\services\telemetry_client.py
-# hypothesis_version: 6.151.9
-
-[1000, 'TelemetryClient', 'metric', 'node', 'request_id', 'request_trace', 'span_completed', 'start', 'telemetry', 'terminal_reason', 'timings']
