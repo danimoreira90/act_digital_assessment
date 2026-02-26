@@ -1,0 +1,69 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint-and-type-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -e ".[dev]"
+      - run: ruff check src/ tests/
+      - run: ruff format --check src/ tests/
+      - run: mypy src/ --strict
+      - run: python -c "from src.services.prompt_registry import PromptRegistry; r = PromptRegistry('src/prompts', 'v1'); [r.get(k) for k in ['compliance_classifier','router','direct_answerer','rag_answerer','grounding_checker','blocked_generic','blocked_politics','blocked_religion','blocked_violence','blocked_drugs','blocked_layoffs']]; print('All prompts OK')"
+
+  unit-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -e ".[dev]"
+      - run: pytest tests/unit/ -v --cov=src --cov-report=xml
+      - run: pytest tests/contract/ -v
+      - run: pytest tests/unit/test_properties.py -v
+
+  fast-evals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    needs: unit-tests
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -e ".[dev]"
+      - run: python evals/runners/run_compliance_eval.py --config evals/configs/ci_eval_config.yaml
+      - run: python evals/runners/run_adversarial_eval.py --config evals/configs/ci_eval_config.yaml
+
+  integration-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    needs: unit-tests
+    services:
+      qdrant:
+        image: qdrant/qdrant:v1.7.4
+        ports:
+          - 6333:6333
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -e ".[dev]"
+      - run: pytest tests/integration/ -v
+        env:
+          QDRANT_HOST: localhost
+          QDRANT_PORT: 6333
+          LLM_API_KEY: test-key

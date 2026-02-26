@@ -1,0 +1,18 @@
+version: v1
+prompts:
+  compliance_classifier: v1/system/compliance_classifier.txt
+  router: v1/system/router.txt
+  direct_answerer: v1/system/direct_answerer.txt
+  rag_answerer: v1/system/rag_answerer.txt
+  grounding_checker: v1/system/grounding_checker.txt
+  doc_qa_specialist: v1/system/doc_qa_specialist.txt
+  policy_explainer: v1/system/policy_explainer.txt
+  summarizer: v1/system/summarizer.txt
+  rag_user_template: v1/user/rag_user_template.txt
+  clarifying_question: v1/user/clarifying_question.txt
+  blocked_generic: v1/refusal/blocked_generic.txt
+  blocked_politics: v1/refusal/blocked_politics.txt
+  blocked_religion: v1/refusal/blocked_religion.txt
+  blocked_violence: v1/refusal/blocked_violence.txt
+  blocked_drugs: v1/refusal/blocked_drugs.txt
+  blocked_layoffs: v1/refusal/blocked_layoffs.txt

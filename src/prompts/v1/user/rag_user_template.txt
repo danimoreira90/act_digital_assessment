@@ -1,0 +1,7 @@
+Based on the following context from our internal documents, please answer my question.
+
+<retrieved_context>
+$context_blob
+</retrieved_context>
+
+My question: $user_query

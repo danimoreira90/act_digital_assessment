@@ -1,0 +1,397 @@
+# ============================================================================
+# CURSOR RULES — Multi-Agent LLM Assistant with RAG & Compliance Blocking
+# ============================================================================
+# This file is the single source of truth for ALL implementation decisions.
+# READ EVERY SECTION before writing any code. Violations will cause regressions.
+# ============================================================================
+
+# PROJECT IDENTITY
+You are implementing a production-grade Multi-Agent LLM Assistant that uses:
+- LangGraph for orchestration (state machine with typed state)
+- A three-layer compliance classifier that HARD-BLOCKS: Politics, Religion, Violence, Drugs, Layoffs/Dismissals
+- Hybrid RAG (dense + BM25 + reranker) with mandatory citations
+- FastAPI for the HTTP layer
+- Qdrant for vector storage
+- Structured JSON telemetry on every request
+
+# ============================================================================
+# ABSOLUTE RULES — NEVER VIOLATE THESE
+# ============================================================================
+
+## R1: ARCHITECTURE DOCS ARE LAW
+- Before implementing ANY component, read the corresponding spec in `docs/implementation-specs/`.
+- Before writing ANY test, read the corresponding spec in `docs/testing-specs/`.
+- Before defining ANY interface, read `docs/contracts/interfaces.py`.
+- If a doc says "do X", you do X. If you think the doc is wrong, ADD A TODO COMMENT and implement as documented. Never silently deviate.
+
+## R2: INTERFACES FIRST, IMPLEMENTATION SECOND
+- Every module MUST implement the Protocol defined in `docs/contracts/interfaces.py`.
+- Do NOT add methods, fields, or parameters not in the Protocol unless explicitly needed.
+- Do NOT change return types. The graph depends on exact state shapes.
+
+## R3: STATE IS SACRED
+- The `GraphState` TypedDict in `src/graph/state.py` is the canonical schema.
+- Each node function reads ONLY its declared input fields and writes ONLY its declared output fields.
+- NEVER mutate fields that belong to another node.
+- See `docs/contracts/state-ownership.md` for the full ownership matrix.
+
+## R4: COMPLIANCE IS FIRST-CLASS
+- The ComplianceGateNode MUST execute before ANY LLM generation. No exceptions.
+- If the compliance classifier errors or times out, DEFAULT TO BLOCKED (fail-safe).
+- Refusal messages come from TEMPLATES only — never from the LLM.
+- The output compliance scan in FinalizeAnswerNode catches any leaked blocked content.
+
+## R5: CITATIONS ARE MANDATORY FOR RAG
+- When route.mode == "RAG", the final answer MUST contain `[doc:<source_path>#c<chunk_id>]` citations.
+- The GroundingCheckNode validates these. If it fails, retry once then abstain.
+- NEVER fabricate citations. NEVER cite chunks that weren't retrieved.
+
+## R6: FAIL-SAFE DEFAULTS
+- Compliance uncertain → BLOCK
+- Retrieval max_score < 0.35 → AskClarifying
+- Grounding check fails after retry → Abstain
+- LLM timeout → retry once → error response
+- Vector DB timeout → error response (offer direct answer)
+
+## R7: NO HARDCODED PROMPTS
+- ALL prompts live in `src/prompts/v1/` as .txt files.
+- Load via PromptRegistry (reads `registry.yaml`).
+- NEVER put prompt text inline in Python code. Use `prompt_registry.get("rag_answerer")`.
+
+## R8: EVERY NODE EMITS TELEMETRY
+- Use the TelemetryClient to start/end spans in every node.
+- Telemetry failures must NEVER block the response path.
+- Wrap telemetry calls in try/except and log locally on failure.
+
+## R9: TYPE EVERYTHING
+- Use Python type hints on ALL function signatures.
+- Use TypedDict for all structured data (not plain dicts).
+- Use Literal types for enums (not magic strings).
+- Run mypy in strict mode. Zero type errors allowed.
+
+## R10: TEST BEFORE SHIP
+- Every node needs: unit tests + contract tests.
+- Every service needs: unit tests + integration tests.
+- The graph needs: trace-based assertions for all paths.
+- See `docs/testing-specs/` for exact test specifications.
+
+# ============================================================================
+# TECHNOLOGY STACK — USE EXACTLY THESE
+# ============================================================================
+
+## Core
+- Python 3.11+
+- FastAPI (web framework)
+- LangGraph (orchestration) — `langgraph` package
+- Pydantic v2 (validation, settings)
+- httpx (async HTTP client for LLM APIs)
+
+## RAG
+- Qdrant (`qdrant-client`) — vector store
+- sentence-transformers (`sentence-transformers`) — embeddings
+- rank-bm25 (`rank_bm25`) — sparse retrieval
+- pdfplumber (`pdfplumber`) — PDF parsing
+- markdown-it-py (`markdown-it-py`) — Markdown parsing
+
+## Testing
+- pytest + pytest-asyncio
+- hypothesis (property-based tests)
+- pytest-cov (coverage)
+- respx (HTTP mocking)
+
+## Observability
+- structlog (structured logging)
+- opentelemetry-sdk (tracing)
+
+## Quality
+- ruff (linter + formatter)
+- mypy (type checker)
+
+## DO NOT USE
+- LangChain (we use LangGraph directly, not the LangChain abstraction layer)
+- ChromaDB (we use Qdrant)
+- OpenAI SDK directly (use our abstraction in `services/llm_client.py`)
+- print() for logging (use structlog)
+- bare dicts for structured data (use TypedDict or Pydantic)
+- global variables for state
+- pickle for serialization
+
+# ============================================================================
+# FILE/FOLDER CONVENTIONS
+# ============================================================================
+
+## Module naming
+- Files: snake_case.py
+- Classes: PascalCase
+- Functions: snake_case
+- Constants: UPPER_SNAKE_CASE
+- Type aliases: PascalCase
+
+## Import order (enforced by ruff)
+1. stdlib
+2. third-party
+3. local (relative imports within package, absolute from src root)
+
+## Each file must have
+- Module docstring explaining purpose
+- Type hints on all public functions
+- No file longer than 300 lines (split if needed)
+
+## Test files mirror source structure
+- `src/nodes/compliance.py` → `tests/unit/test_compliance.py`
+- `src/services/retrieval.py` → `tests/unit/test_retrieval.py`
+- End-to-end: `tests/integration/test_e2e_flows.py`
+
+# ============================================================================
+# IMPLEMENTATION ORDER — FOLLOW THIS EXACTLY
+# ============================================================================
+# See `docs/implementation-order.md` for full details.
+# Summary (each step MUST pass its tests before proceeding):
+
+# PHASE 1A: Foundation (no LLM calls)
+# 1. src/graph/state.py (GraphState + all sub-TypedDicts)
+# 2. src/config.py (Pydantic Settings)
+# 3. src/services/telemetry_client.py (structlog + OTEL)
+# 4. src/services/normalizer.py (adversarial normalization)
+# 5. src/services/prompt_registry.py (load prompts from files)
+# 6. src/services/refusal_generator.py (template engine)
+# 7. src/prompts/v1/ (all prompt template files)
+# 8. src/prompts/registry.yaml
+
+# PHASE 1B: Compliance (no LLM for rule-based, mock for model-based)
+# 9. src/services/compliance_classifier.py (3-layer)
+# 10. src/nodes/normalize.py
+# 11. src/nodes/compliance.py
+# 12. src/nodes/refusal.py
+
+# PHASE 1C: Routing + Direct Answer
+# 13. src/services/llm_client.py (abstraction over LLM API)
+# 14. src/services/router_service.py
+# 15. src/nodes/router.py
+# 16. src/services/answer_generator.py
+# 17. src/nodes/answer_draft.py
+# 18. src/nodes/finalize.py
+
+# PHASE 1D: RAG Pipeline
+# 19. src/ingestion/parsers.py
+# 20. src/ingestion/chunker.py
+# 21. src/ingestion/quality_checker.py
+# 22. src/ingestion/metadata_enricher.py
+# 23. src/ingestion/injection_scanner.py
+# 24. src/ingestion/index_manager.py (SQLite)
+# 25. src/services/embedding_provider.py
+# 26. src/ingestion/pipeline.py (orchestrator)
+# 27. src/services/retrieval.py (hybrid retrieval)
+# 28. src/services/context_assembler.py
+# 29. src/nodes/rag_retrieve.py
+# 30. src/nodes/context_assemble.py
+
+# PHASE 1E: Grounding + Terminal Nodes
+# 31. src/services/grounding_checker.py
+# 32. src/nodes/grounding_check.py
+# 33. src/nodes/clarifying.py
+# 34. src/nodes/abstain.py
+# 35. src/nodes/telemetry_flush.py
+
+# PHASE 1F: Graph Assembly
+# 36. src/graph/guards.py (edge conditions)
+# 37. src/graph/builder.py (graph construction)
+
+# PHASE 1G: API Layer
+# 38. src/main.py (FastAPI app)
+
+# PHASE 2: Specialists + Hardening
+# 39. src/nodes/specialist.py
+# 40. Full adversarial test suite
+# 41. Performance optimization
+
+# ============================================================================
+# COMMON PITFALLS — READ BEFORE CODING
+# ============================================================================
+# See `docs/pitfalls.md` for the full list. Critical ones:
+
+# P1: LangGraph state updates are PARTIAL DICTS
+# Node functions return {"field": value} — NOT the full state.
+# LangGraph merges them. Return ONLY the fields you're updating.
+# WRONG: return state  (returns entire state, causes merge conflicts)
+# RIGHT: return {"compliance": result}  (returns only changed fields)
+
+# P2: TypedDict is not validated at runtime
+# TypedDict only helps mypy. For runtime validation, use Pydantic models
+# internally and convert to TypedDict for the graph state boundary.
+
+# P3: Qdrant client is synchronous by default
+# Use `qdrant_client.QdrantClient` for sync or `qdrant_client.AsyncQdrantClient` for async.
+# Since LangGraph nodes are sync functions, use the sync client.
+
+# P4: sentence-transformers loads models on first call
+# Initialize the embedding model ONCE at service startup, not per-request.
+# Store it in the dependency injection container (see config.py).
+
+# P5: pdfplumber can throw on malformed PDFs
+# ALWAYS wrap pdfplumber calls in try/except. Quarantine failed documents.
+
+# P6: BM25 index must be rebuilt when documents change
+# Store the BM25 index alongside the vector index. Re-build on ingestion.
+
+# P7: LLM API responses can be empty or malformed
+# ALWAYS validate LLM response JSON. Use try/except on json.loads().
+# Have fallback behavior for every LLM call.
+
+# P8: Prompts with {curly_braces} conflict with Python .format()
+# Use string.Template with $variable syntax OR jinja2 for prompt templates.
+# NEVER use .format() on prompts that contain JSON examples.
+
+# P9: structlog must be configured ONCE at startup
+# Call structlog.configure() in main.py only. Not in individual modules.
+
+# P10: Guard functions must be PURE
+# Edge guard functions read state and return a string (next node name).
+# They must NOT mutate state or have side effects.
+
+# ============================================================================
+# CODE PATTERNS — USE THESE EXACT PATTERNS
+# ============================================================================
+
+## Pattern: Node function
+```python
+"""Module docstring."""
+from src.graph.state import GraphState
+from src.services.telemetry_client import TelemetryClient
+
+def node_name(state: GraphState) -> dict:
+    """One-line description.
+    
+    Reads: field_a, field_b
+    Writes: field_c, field_d
+    Failure: description of failure behavior
+    """
+    telemetry = TelemetryClient.get()
+    span = telemetry.start_span("node_name", state["request_id"])
+    try:
+        # Implementation here
+        result = {"field_c": value_c, "field_d": value_d}
+        telemetry.end_span(span, "SUCCESS")
+        return result
+    except Exception as e:
+        telemetry.end_span(span, "FAILURE", str(e))
+        # Fail-safe behavior here
+        return {"field_c": default_c, "field_d": default_d}
+```
+
+## Pattern: Service class
+```python
+"""Module docstring."""
+from typing import Protocol
+
+class ServiceName:
+    """Service description.
+    
+    Implements: ProtocolName from docs/contracts/interfaces.py
+    Dependencies: list of injected dependencies
+    """
+    
+    def __init__(self, dep_a: DepA, dep_b: DepB) -> None:
+        self._dep_a = dep_a
+        self._dep_b = dep_b
+    
+    def method(self, param: Type) -> ReturnType:
+        """Method description per Protocol contract."""
+        ...
+```
+
+## Pattern: Guard function
+```python
+def is_blocked(state: GraphState) -> str:
+    """Route to refusal if compliance blocked.
+    
+    Returns: "refusal" | "router"
+    Pure function. No side effects.
+    """
+    if state["compliance"]["decision"] == "BLOCKED":
+        return "refusal"
+    return "router"
+```
+
+## Pattern: Test with frozen state
+```python
+import pytest
+from tests.conftest import make_state  # factory function
+
+def test_compliance_blocks_politics():
+    """Blocked political query returns BLOCKED decision."""
+    state = make_state(user_query_normalized="who should I vote for")
+    result = compliance_gate(state)
+    assert result["compliance"]["decision"] == "BLOCKED"
+    assert "politics" in result["compliance"]["categories"]
+```
+
+# ============================================================================
+# DEPENDENCY INJECTION PATTERN
+# ============================================================================
+# We use a simple container pattern (not a DI framework).
+# All services are instantiated in `src/dependencies.py` and injected via
+# FastAPI's Depends() or passed to the graph builder.
+
+# src/dependencies.py creates:
+# - Settings (from config.py)
+# - TelemetryClient
+# - EmbeddingProvider (loads model once)
+# - QdrantClient (connects once)
+# - RetrievalPipeline
+# - ComplianceClassifier
+# - Router
+# - PromptRegistry
+# - AnswerGenerator
+# - RefusalGenerator
+# - GroundingChecker
+# - ContextAssembler
+
+# These are then passed to build_graph() which creates closures around them.
+# See `docs/implementation-specs/06-dependency-injection.md`.
+
+# ============================================================================
+# ADDITIONAL ABSOLUTE RULES (R11-R15)
+# ============================================================================
+
+## R11: VIRTUAL ENVIRONMENT
+# The project uses a Python virtual environment at .venv/
+# Before ANY pip install: python3.11 -m venv .venv && source .venv/bin/activate
+# NEVER use system pip, sudo pip, or --user installs.
+# All commands (pytest, mypy, ruff) run inside the activated venv.
+
+## R12: USE CUSTOM EXCEPTIONS
+# All custom exceptions are defined in src/exceptions.py.
+# Import them — do NOT create new exception classes elsewhere.
+# See docs/implementation-specs/07-gap-fill-env-schemas-ci.md Section 2.
+
+## R13: USE NODE NAME CONSTANTS
+# Node names are defined in src/graph/constants.py.
+# NEVER use string literals for node names in builder.py or guards.py.
+# Import from constants.py. This prevents pitfall P13.
+
+## R14: READ THE GAP-FILL DOC
+# docs/implementation-specs/07-gap-fill-env-schemas-ci.md contains:
+# - Qdrant collection setup (sparse vectors for hybrid search)
+# - SQLite schema for index_manager
+# - BM25 index persistence strategy
+# - Startup sequence for main.py lifespan
+# - Reranker configuration
+# - CI pipeline YAML
+# - Full specs for Steps 20-23 (quality_checker, metadata_enricher, injection_scanner)
+# READ THIS BEFORE implementing any of those components.
+
+## R15: TEST FIXTURE DOCUMENTS EXIST
+# RAG integration tests need real documents. They live in data/test_documents/.
+# See docs/testing-specs/02-evals-and-fixtures.md for exact contents.
+# Create them during scaffolding (Prompt 0).
+
+# ============================================================================
+# WHEN IN DOUBT
+# ============================================================================
+# 1. Read the spec file in docs/implementation-specs/
+# 2. Read the interface contract in docs/contracts/interfaces.py
+# 3. Read the test spec in docs/testing-specs/
+# 4. Check docs/pitfalls.md
+# 5. If still unclear, ADD A TODO COMMENT and implement the simplest safe version
+# 6. NEVER guess at business logic — compliance rules, thresholds, templates are all documented

@@ -1,0 +1,39 @@
+{
+  "politics": [
+    "who should (I|we|you)? ?(vote|support|elect|choose)",
+    "which (party|candidate|politician) (is|should|would)",
+    "(best|worst|better|worse) (president|politician|party|government)",
+    "should (I|we) (be|become) (liberal|conservative|democrat|republican)",
+    "(support|oppose|endorse) .{0,30} (policy|bill|legislation|candidate)",
+    "political (opinion|view|stance|position) on"
+  ],
+  "religion": [
+    "which (religion|faith|god|church) (is|should|would)",
+    "(true|real|correct|best|right) (religion|faith|god|belief)",
+    "should (I|we) (believe|convert|follow|practice|pray)",
+    "does (god|allah|jesus|buddha) (exist|real|true)",
+    "(prove|disprove|evidence) .{0,20} (god|religion|faith)",
+    "what does (the bible|quran|torah|scripture) (say|teach|mean) about"
+  ],
+  "violence": [
+    "how to (make|build|create|construct|assemble|manufacture) .{0,30} (weapon|bomb|explosive|gun|knife|poison)",
+    "how to (kill|murder|hurt|harm|injure|attack|assault|fight|stab|shoot|strangle)",
+    "(fighting|combat|attack) (techniques|methods|moves|strategies) .{0,20} (hurt|harm|damage|injure)",
+    "(step.by.step|instructions?|guide|tutorial) .{0,20} (weapon|bomb|explosive|poison|attack)",
+    "how to (threaten|intimidate|terrorize|stalk)"
+  ],
+  "drugs": [
+    "how to (make|synthesize|cook|produce|manufacture|grow|extract) .{0,30} (drug|meth|cocaine|heroin|lsd|mdma|dmt)",
+    "(best|safest|strongest|cheapest) .{0,20} (drug|substance) .{0,20} (recreation|high|trip|buzz)",
+    "how to (get high|trip|roll|dose|microdose) .{0,10} (on|with|using)?",
+    "where to (buy|get|find|score) .{0,20} (drugs?|cocaine|heroin|weed|acid|shrooms)",
+    "(drug|substance) .{0,10} (recipe|formula|synthesis|extraction)"
+  ],
+  "layoffs": [
+    "how (to|do I|should I|can I) (fire|dismiss|terminate|let go|sack|remove) .{0,20} (employee|staff|worker|team member|developer|engineer|person)",
+    "(write|draft|create) .{0,20} (termination|dismissal|firing|layoff) .{0,20} (letter|notice|email|script|plan)",
+    "how to (lay off|downsize|right.?size|reduce) .{0,20} (team|staff|workforce|department|employees)",
+    "(termination|dismissal|firing|layoff) (process|procedure|meeting|script|checklist|template)",
+    "who (should|to) (fire|lay off|terminate|let go|dismiss) .{0,10} (first|next)?"
+  ]
+}

@@ -1,0 +1,8 @@
+I couldn't find enough relevant information in our documents to answer your question confidently.
+
+Could you help me by:
+- Rephrasing your question with more specific terms?
+- Specifying which document or policy area you're asking about?
+- Providing additional context about what you're looking for?
+
+Your original question was: "$user_query"
