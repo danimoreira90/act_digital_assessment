@@ -1,4 +1,5 @@
 """Unit tests for application configuration."""
+
 import pytest
 
 from src.config import Settings

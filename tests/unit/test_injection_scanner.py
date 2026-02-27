@@ -1,4 +1,5 @@
 """Unit tests for InjectionScanner."""
+
 import pytest
 
 from src.ingestion.injection_scanner import InjectionScanner

@@ -1,4 +1,5 @@
 """Unit tests for TextChunker."""
+
 import pytest
 
 from src.ingestion.chunker import TextChunker, _token_count

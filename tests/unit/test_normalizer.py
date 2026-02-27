@@ -1,4 +1,5 @@
 """Unit tests for adversarial input normalizer."""
+
 import base64
 
 import pytest

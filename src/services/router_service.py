@@ -1,4 +1,5 @@
 """Rule-based router. No LLM calls, <50ms. Implements RouterProtocol."""
+
 import re
 
 from src.graph.state import ComplianceResult, RouteDecision

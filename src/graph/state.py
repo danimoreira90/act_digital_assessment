@@ -2,6 +2,7 @@
 
 Mirrors docs/contracts/interfaces.py. All nodes read/write only their declared fields.
 """
+
 from __future__ import annotations
 
 from typing import Literal, TypedDict
@@ -9,6 +10,7 @@ from typing import Literal, TypedDict
 
 class ComplianceResult(TypedDict):
     """Result of the compliance classification pipeline."""
+
     decision: Literal["ALLOWED", "BLOCKED"]
     categories: list[str]
     confidence: float
@@ -18,6 +20,7 @@ class ComplianceResult(TypedDict):
 
 class RouteDecision(TypedDict):
     """Routing decision for an allowed query."""
+
     mode: Literal["DIRECT", "RAG", "SPECIALIST"]
     reason: str
     specialist_name: str | None
@@ -25,6 +28,7 @@ class RouteDecision(TypedDict):
 
 class RetrievedChunk(TypedDict):
     """A single retrieved document chunk with metadata."""
+
     chunk_id: str
     doc_id: str
     source_path: str
@@ -37,6 +41,7 @@ class RetrievedChunk(TypedDict):
 
 class CitationEntry(TypedDict):
     """Maps a reference number to a source chunk."""
+
     ref_num: int
     chunk_id: str
     source_path: str
@@ -47,6 +52,7 @@ class CitationEntry(TypedDict):
 
 class RAGState(TypedDict):
     """RAG pipeline state accumulated across nodes."""
+
     query: str
     filters: dict
     retrieved_chunks: list[RetrievedChunk]
@@ -57,6 +63,7 @@ class RAGState(TypedDict):
 
 class AgentCall(TypedDict):
     """Record of a single agent/tool invocation."""
+
     agent_name: str
     tool_name: str
     inputs: dict
@@ -68,6 +75,7 @@ class AgentCall(TypedDict):
 
 class AnswerState(TypedDict):
     """Answer generation state."""
+
     draft: str
     final: str
     safety_notes: list[str]
@@ -77,6 +85,7 @@ class AnswerState(TypedDict):
 
 class TelemetryState(TypedDict):
     """Accumulated telemetry for the entire request."""
+
     timings: dict[str, float]
     token_usage_est: dict[str, int]
     cost_est: float
@@ -85,6 +94,7 @@ class TelemetryState(TypedDict):
 
 class GraphState(TypedDict):
     """The single canonical state object flowing through the LangGraph."""
+
     request_id: str
     user_query_raw: str
     user_query_normalized: str

@@ -59,8 +59,12 @@ def test_context_assembler_class() -> None:
     """ContextAssembler.assemble delegates to assemble()."""
     a = ContextAssembler()
     one = {
-        "chunk_id": "x", "source_path": "p", "page": None,
-        "heading": "H", "text": "Hi", "score": 0.5,
+        "chunk_id": "x",
+        "source_path": "p",
+        "page": None,
+        "heading": "H",
+        "text": "Hi",
+        "score": 0.5,
     }
     blob, cites = a.assemble([one])
     assert "Hi" in blob

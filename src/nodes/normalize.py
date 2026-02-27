@@ -1,4 +1,5 @@
 """NormalizeInputNode: normalizes raw user query and detects language."""
+
 import time
 from typing import Any
 

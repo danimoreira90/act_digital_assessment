@@ -1,4 +1,5 @@
 """TelemetryFlushNode: emits complete telemetry record. Never blocks."""
+
 from typing import Any
 
 from src.graph.constants import NODE_TELEMETRY

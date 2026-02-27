@@ -1,4 +1,5 @@
 """FastAPI application entry point. Configure structlog ONCE here (P9)."""
+
 from __future__ import annotations
 
 import traceback

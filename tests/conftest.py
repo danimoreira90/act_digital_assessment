@@ -1,4 +1,5 @@
 """Shared test fixtures for the entire test suite."""
+
 import pytest
 
 from src.graph.state import (
@@ -156,11 +157,13 @@ class MockLLMClient:
         self.calls: list[dict] = []
 
     def chat_completion(self, system_prompt: str, user_message: str, **kwargs: object) -> str:
-        self.calls.append({
-            "system_prompt": system_prompt,
-            "user_message": user_message,
-            **kwargs,
-        })
+        self.calls.append(
+            {
+                "system_prompt": system_prompt,
+                "user_message": user_message,
+                **kwargs,
+            }
+        )
         return self.response
 
     def estimate_tokens(self, text: str) -> int:
@@ -230,8 +233,7 @@ def frozen_state():
                 )
             ],
             context_blob=(
-                "[1] Source: docs/handbook.md\n"
-                "Employees are entitled to 15 days of annual leave."
+                "[1] Source: docs/handbook.md\nEmployees are entitled to 15 days of annual leave."
             ),
             citations=[
                 CitationEntry(

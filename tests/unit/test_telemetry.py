@@ -1,4 +1,5 @@
 """Unit tests for TelemetryClient."""
+
 import time
 
 from src.services.telemetry_client import TelemetryClient

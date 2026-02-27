@@ -1,4 +1,5 @@
 """LangGraph graph construction. build_graph(container) with closure wrappers and guards."""
+
 from typing import Any
 
 from langgraph.graph import END, START, StateGraph
@@ -43,6 +44,7 @@ from src.nodes.telemetry_flush import telemetry_flush
 
 def build_graph(container: Any) -> Any:
     """Build LangGraph; inject services from container into node wrappers. Entry: NODE_NORMALIZE."""
+
     def get(key: str) -> Any:
         if hasattr(container, "get"):
             return container.get(key)

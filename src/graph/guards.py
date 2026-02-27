@@ -1,4 +1,5 @@
 """Edge guard functions — pure, no side effects. Return node name constants only (P13)."""
+
 from src.graph.constants import (
     NODE_ABSTAIN,
     NODE_ANSWER_DRAFT,

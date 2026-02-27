@@ -1,4 +1,5 @@
 """Structured logging and telemetry. Does not configure structlog (done in main.py)."""
+
 import contextlib
 import time
 from typing import Any
@@ -24,9 +25,7 @@ class TelemetryClient:
         """Start a timing span. Returns an opaque span object."""
         return {"node": node_name, "request_id": request_id, "start": time.time()}
 
-    def end_span(
-        self, span: dict[str, Any], status: str, error: str | None = None
-    ) -> None:
+    def end_span(self, span: dict[str, Any], status: str, error: str | None = None) -> None:
         """End a span and record status. Never raises."""
         try:
             duration = (time.time() - span["start"]) * 1000

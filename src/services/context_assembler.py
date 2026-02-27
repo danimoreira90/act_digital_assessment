@@ -1,4 +1,5 @@
 """Builds context blob and citation map. Respects max_tokens. ContextAssemblerProtocol."""
+
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -33,14 +34,16 @@ def assemble(
             break
         lines.append(line)
         used += need
-        citations.append({
-            "ref_num": ref_num,
-            "chunk_id": c.get("chunk_id", ""),
-            "source_path": path,
-            "page": page,
-            "heading": heading,
-            "score": c.get("score", 0.0),
-        })
+        citations.append(
+            {
+                "ref_num": ref_num,
+                "chunk_id": c.get("chunk_id", ""),
+                "source_path": path,
+                "page": page,
+                "heading": heading,
+                "score": c.get("score", 0.0),
+            }
+        )
     lines.append("</retrieved_context>")
     blob = "\n\n".join(lines)
     return blob, citations

@@ -1,4 +1,5 @@
 """LLM-based answer generation. Uses PromptRegistry. Implements AnswerGeneratorProtocol."""
+
 from __future__ import annotations
 
 from typing import TYPE_CHECKING

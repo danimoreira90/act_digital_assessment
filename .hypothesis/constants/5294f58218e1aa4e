@@ -1,0 +1,4 @@
+# file: C:\Users\Dani\Desktop\act_digital_challenge\src\services\retrieval.py
+# hypothesis_version: 6.151.9
+
+[0.0, 1.0, 'chunk_id', 'doc_id', 'documents', 'heading', 'id', 'injection_risk', 'metadata', 'page', 'payload', 'score', 'source_path', 'text']

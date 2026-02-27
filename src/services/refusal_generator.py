@@ -19,9 +19,7 @@ class RefusalGenerator:
     def __init__(self, prompt_registry: PromptRegistry) -> None:
         self._registry = prompt_registry
 
-    def generate_refusal(
-        self, categories: list[str], query_summary: str | None = None
-    ) -> str:
+    def generate_refusal(self, categories: list[str], query_summary: str | None = None) -> str:
         """Generate refusal from template. First category for specific; else generic."""
         template_name = GENERIC_TEMPLATE
         if categories:

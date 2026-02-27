@@ -1,4 +1,5 @@
 """BM25 sparse index with pickle persistence. Section 12. P6: rebuild on ingestion."""
+
 import pickle
 from pathlib import Path
 

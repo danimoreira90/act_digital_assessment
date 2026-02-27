@@ -1,4 +1,5 @@
 """LLM grounding checker. Uses grounding_checker prompt; JSON. unsupported_ratio > 0.30 → fail."""
+
 from __future__ import annotations
 
 import json

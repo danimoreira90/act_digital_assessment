@@ -1,4 +1,5 @@
 """Service container — dependency injection. Instantiates all services once at startup."""
+
 from __future__ import annotations
 
 from pathlib import Path
@@ -79,6 +80,7 @@ class ServiceContainer:
         else:
             try:
                 from qdrant_client import QdrantClient
+
                 self._qdrant_client = QdrantClient(host=s.QDRANT_HOST, port=s.QDRANT_PORT)
             except Exception:
                 self._qdrant_client = None
@@ -89,8 +91,10 @@ class ServiceContainer:
         elif self._embedding_provider is not None and self._qdrant_client is not None:
             try:
                 from src.services.bm25_index import BM25Index
+
                 bm25 = BM25Index(index_path="data/bm25_index.pkl")
                 from src.services.retrieval import RetrievalPipeline
+
                 self.retrieval = RetrievalPipeline(
                     embedding_provider=self._embedding_provider,
                     qdrant_client=self._qdrant_client,

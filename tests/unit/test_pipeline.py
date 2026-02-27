@@ -1,4 +1,5 @@
 """Unit tests for IngestionPipeline. Mock Qdrant and embedding."""
+
 import os
 import tempfile
 from pathlib import Path

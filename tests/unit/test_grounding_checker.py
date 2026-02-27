@@ -1,4 +1,5 @@
 """Unit tests for GroundingChecker (mock LLM)."""
+
 import pytest
 
 from src.graph.state import CitationEntry, RetrievedChunk
@@ -20,6 +21,7 @@ def _make_citation(ref_num: int = 1, chunk_id: str = "doc1.md#c1") -> CitationEn
 @pytest.fixture
 def mock_llm():
     from tests.conftest import MockLLMClient
+
     return MockLLMClient()
 
 
@@ -28,6 +30,7 @@ def mock_registry():
     class Reg:
         def get(self, name: str) -> str:
             return "You are a citation verification assistant. Respond with JSON."
+
     return Reg()
 
 
@@ -96,6 +99,7 @@ def test_grounding_check_invalid_json_fails(checker, mock_llm):
 def test_grounding_check_llm_error_fails(checker, mock_llm):
     def raise_err(*args: object, **kwargs: object):  # noqa: ARG001
         raise RuntimeError("API down")
+
     mock_llm.chat_completion = raise_err
     passed, notes, ratio = checker.check("Answer", [], [])
     assert passed is False

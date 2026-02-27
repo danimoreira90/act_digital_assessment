@@ -1,4 +1,5 @@
 """Scans for instruction-injection patterns. Implements InjectionScannerProtocol."""
+
 import re
 
 # 14 patterns from gap-fill Section 11
@@ -24,9 +25,7 @@ class InjectionScanner:
     """Returns True if any injection pattern is detected."""
 
     def __init__(self) -> None:
-        self._compiled = [
-            re.compile(p, re.IGNORECASE | re.MULTILINE) for p in INJECTION_PATTERNS
-        ]
+        self._compiled = [re.compile(p, re.IGNORECASE | re.MULTILINE) for p in INJECTION_PATTERNS]
 
     def scan(self, text: str) -> bool:
         """Returns True if ANY injection pattern is detected."""

@@ -1,4 +1,5 @@
 """SQLite document index. Section 4. Implements IndexManagerProtocol."""
+
 from __future__ import annotations
 
 import sqlite3
@@ -90,9 +91,7 @@ class IndexManager:
         """SELECT * FROM documents WHERE status = 'indexed'."""
         with self._conn() as conn:
             conn.row_factory = sqlite3.Row
-            rows = conn.execute(
-                "SELECT * FROM documents WHERE status = 'indexed'"
-            ).fetchall()
+            rows = conn.execute("SELECT * FROM documents WHERE status = 'indexed'").fetchall()
         return [dict(r) for r in rows]
 
     def remove(self, doc_id: str) -> None:

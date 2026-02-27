@@ -1,4 +1,5 @@
 """Unit tests for AbstainNode."""
+
 import pytest
 
 from src.nodes.abstain import ABSTAIN_MESSAGE, abstain
@@ -10,7 +11,9 @@ def mock_telemetry():
     class Mock:
         def start_span(self, node_name, request_id):
             return {"node": node_name, "request_id": request_id, "start": __import__("time").time()}
+
         def end_span(self, span, status): ...
+
     return Mock()
 
 

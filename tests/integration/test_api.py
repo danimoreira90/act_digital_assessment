@@ -1,4 +1,5 @@
 """Integration tests for FastAPI app. TestClient + patched ServiceContainer (no Qdrant)."""
+
 from pathlib import Path
 from unittest.mock import patch
 

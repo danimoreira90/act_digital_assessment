@@ -1,4 +1,5 @@
 """Hybrid retrieval: dense (Qdrant) + BM25 + RRF. Filter injection_risk. Skip reranker (TODO)."""
+
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
@@ -79,9 +80,7 @@ class RetrievalPipeline:
                 if payload.get("injection_risk"):
                     continue
                 similarity = (
-                    point.get("score")
-                    if isinstance(point, dict)
-                    else getattr(point, "score", None)
+                    point.get("score") if isinstance(point, dict) else getattr(point, "score", None)
                 )
                 if similarity is None:
                     similarity = 0.0

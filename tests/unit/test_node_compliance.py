@@ -1,4 +1,5 @@
 """Unit tests for ComplianceGateNode."""
+
 from unittest.mock import patch
 
 from src.graph.constants import NODE_COMPLIANCE

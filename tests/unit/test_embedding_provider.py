@@ -1,4 +1,5 @@
 """Unit tests for EmbeddingProvider. Mock SentenceTransformer to avoid loading model."""
+
 from unittest.mock import MagicMock, patch
 
 from src.services.embedding_provider import EmbeddingProvider

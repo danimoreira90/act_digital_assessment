@@ -1,4 +1,5 @@
 """RouterNode: routes allowed queries to DIRECT, RAG, or SPECIALIST."""
+
 import time
 from typing import Any
 

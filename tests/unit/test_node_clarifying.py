@@ -1,4 +1,5 @@
 """Unit tests for AskClarifyingNode."""
+
 import pytest
 
 from src.nodes.clarifying import ask_clarifying
@@ -12,6 +13,7 @@ def mock_registry():
             assert name == "clarifying_question"
             q = kwargs.get("user_query", "")
             return f"Could you clarify: {q}"
+
     return Mock()
 
 
@@ -20,7 +22,9 @@ def mock_telemetry():
     class Mock:
         def start_span(self, node_name, request_id):
             return {"node": node_name, "request_id": request_id, "start": __import__("time").time()}
+
         def end_span(self, span, status): ...
+
     return Mock()
 
 

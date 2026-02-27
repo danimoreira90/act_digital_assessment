@@ -1,4 +1,5 @@
 """Unit tests for MetadataEnricher."""
+
 import pytest
 
 from src.ingestion.injection_scanner import InjectionScanner

@@ -1,4 +1,5 @@
 """Pydantic Settings for application configuration."""
+
 from pydantic_settings import BaseSettings
 
 

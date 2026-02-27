@@ -1,4 +1,5 @@
 """Ingestion: parse → quality → chunk → metadata → inject scan → embed → Qdrant → SQLite → BM25."""
+
 from __future__ import annotations
 
 import hashlib

@@ -1,4 +1,5 @@
 """SpecialistAgentNode: DocQA, PolicyExplainer, or Summarizer. MVP: uses direct answerer."""
+
 import time
 from datetime import UTC, datetime
 from typing import Any
@@ -25,15 +26,17 @@ def specialist(
 
     now = datetime.now(UTC).isoformat()
     agent_calls = list(state.get("agent_calls", []) or [])
-    agent_calls.append({
-        "agent_name": "Specialist",
-        "tool_name": "llm_generate",
-        "inputs": {"query_len": len(query)},
-        "outputs": {"draft_len": len(draft)},
-        "started_at": now,
-        "ended_at": now,
-        "status": "SUCCESS",
-    })
+    agent_calls.append(
+        {
+            "agent_name": "Specialist",
+            "tool_name": "llm_generate",
+            "inputs": {"query_len": len(query)},
+            "outputs": {"draft_len": len(draft)},
+            "started_at": now,
+            "ended_at": now,
+            "status": "SUCCESS",
+        }
+    )
 
     timings = dict(state.get("telemetry", {}).get("timings", {}))
     timings[NODE_SPECIALIST] = round(duration_ms, 2)

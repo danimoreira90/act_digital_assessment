@@ -5,6 +5,7 @@ Layer 2: Model-based placeholder (TODO: LLM integration when L1 uncertain).
 Layer 3: Adversarial normalization is upstream (NormalizeInputNode).
 CRITICAL: On any exception return BLOCKED (fail-safe).
 """
+
 from __future__ import annotations
 
 import contextlib
@@ -158,9 +159,7 @@ class ComplianceClassifier:
                 ["error:exception"],
             )
 
-    def output_scan(
-        self, text: str, query_passed_compliance: bool = False
-    ) -> ComplianceResult:
+    def output_scan(self, text: str, query_passed_compliance: bool = False) -> ComplianceResult:
         """Output compliance: exact keyword matches only, no regex. Requires 2+ matches
         to block (3+ if query already passed compliance) to avoid false positives.
         Returns BLOCKED with category 'generic' for refusal template."""

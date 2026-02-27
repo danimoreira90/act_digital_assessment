@@ -1,4 +1,5 @@
 """Parsers: txt (chardet), md (markdown-it-py), pdf (pdfplumber). DocumentParserProtocol."""
+
 from pathlib import Path
 
 import chardet

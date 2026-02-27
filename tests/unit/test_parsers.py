@@ -1,4 +1,5 @@
 """Unit tests for document parsers. Uses data/test_documents/ fixtures."""
+
 from pathlib import Path
 
 import pytest

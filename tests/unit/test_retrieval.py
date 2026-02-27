@@ -1,4 +1,5 @@
 """Unit tests for RetrievalPipeline. Mock Qdrant and BM25."""
+
 from unittest.mock import MagicMock
 
 import pytest

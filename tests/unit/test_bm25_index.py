@@ -1,4 +1,5 @@
 """Unit tests for BM25Index."""
+
 import tempfile
 
 import pytest

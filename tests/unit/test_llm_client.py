@@ -1,4 +1,5 @@
 """Unit tests for LLMClient. Uses respx to mock httpx."""
+
 import pytest
 import respx
 from httpx import Response
@@ -94,13 +95,12 @@ def test_response_format_json_prepends_instruction(llm_client: LLMClient) -> Non
     respx.post("https://api.anthropic.com/v1/messages").mock(
         return_value=Response(200, json=_json_content('{"key": "value"}'))
     )
-    result = llm_client.chat_completion(
-        "Sys", "Return a JSON object.", response_format="json"
-    )
+    result = llm_client.chat_completion("Sys", "Return a JSON object.", response_format="json")
     assert result == '{"key": "value"}'
     # Request body should contain the prepended instruction
     req = respx.calls.last.request
     import json as _json
+
     body = _json.loads(req.content)
     user_content = body["messages"][0]["content"]
     assert "Respond ONLY with valid JSON" in user_content

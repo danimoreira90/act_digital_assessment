@@ -1,4 +1,5 @@
 """Unit tests for QualityChecker."""
+
 import pytest
 
 from src.ingestion.quality_checker import QualityChecker

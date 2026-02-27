@@ -64,7 +64,10 @@ def test_retrieval_confidence_returns_context_assemble_when_above_threshold():
 
 def test_grounding_result_returns_finalize_when_passed():
     ans = {
-        "draft": "x", "final": "", "safety_notes": [], "citations": [],
+        "draft": "x",
+        "final": "",
+        "safety_notes": [],
+        "citations": [],
         "grounding_passed": True,
     }
     state = make_state(answer=ans, retry_count=0)
@@ -73,7 +76,10 @@ def test_grounding_result_returns_finalize_when_passed():
 
 def test_grounding_result_returns_answer_draft_on_fail_with_retries_left():
     ans = {
-        "draft": "x", "final": "", "safety_notes": [], "citations": [],
+        "draft": "x",
+        "final": "",
+        "safety_notes": [],
+        "citations": [],
         "grounding_passed": False,
     }
     state = make_state(answer=ans, retry_count=0)
@@ -82,7 +88,10 @@ def test_grounding_result_returns_answer_draft_on_fail_with_retries_left():
 
 def test_grounding_result_returns_abstain_when_no_retries_left():
     ans = {
-        "draft": "x", "final": "", "safety_notes": [], "citations": [],
+        "draft": "x",
+        "final": "",
+        "safety_notes": [],
+        "citations": [],
         "grounding_passed": False,
     }
     state = make_state(answer=ans, retry_count=2)

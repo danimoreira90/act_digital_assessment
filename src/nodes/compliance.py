@@ -1,4 +1,5 @@
 """ComplianceGateNode: classifies query against blocked-topic policy."""
+
 import time
 from typing import Any
 

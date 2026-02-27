@@ -1,4 +1,5 @@
 """Recursive chunker: heading → paragraph → sentence → token limit. ChunkerProtocol."""
+
 import re
 
 
@@ -56,9 +57,7 @@ class TextChunker:
             self._chunk_recursive(text.strip(), metadata, chunks, depth="paragraph")
         return chunks
 
-    def _chunk_recursive(
-        self, block: str, meta: dict, chunks: list[dict], depth: str
-    ) -> None:
+    def _chunk_recursive(self, block: str, meta: dict, chunks: list[dict], depth: str) -> None:
         if _token_count(block) <= self.chunk_size + self.tolerance:
             m = {**meta, "heading": _first_line(block) or None}
             chunks.append({"text": block, "metadata": m})
@@ -97,4 +96,3 @@ class TextChunker:
 
 def _first_line(block: str) -> str:
     return block.split("\n")[0].strip() if block else ""
-

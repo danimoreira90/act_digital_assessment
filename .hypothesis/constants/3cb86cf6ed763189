@@ -1,0 +1,4 @@
+# file: C:\Users\Dani\Desktop\act_digital_challenge\src\ingestion\quality_checker.py
+# hypothesis_version: 6.151.9
+
+[0.5, 100, '^[a-zA-Z]{2,}$', 'format', 'good', 'marginal', 'page_count', 'pdf', 'poor', 'Â[\\x80-\\xBF]', 'Ã[\\x80-\\xBF]', 'Ã¤', 'Ã¨', 'Ã©', 'Ã¶', 'Ã¼', 'â€[^\\x00-\\x7F]']

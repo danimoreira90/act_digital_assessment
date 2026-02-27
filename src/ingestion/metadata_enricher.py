@@ -1,4 +1,5 @@
 """Adds ChunkMetadata to raw chunks. Section 11."""
+
 from __future__ import annotations
 
 import re

@@ -1,4 +1,5 @@
 """Unit tests for IndexManager."""
+
 import tempfile
 
 import pytest

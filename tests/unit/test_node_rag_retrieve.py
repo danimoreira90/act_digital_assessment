@@ -1,4 +1,5 @@
 """Unit tests for RAGRetrieveNode."""
+
 from unittest.mock import MagicMock
 
 from src.graph.constants import NODE_RAG_RETRIEVE

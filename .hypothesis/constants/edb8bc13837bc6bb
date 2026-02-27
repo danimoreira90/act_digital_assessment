@@ -1,0 +1,4 @@
+# file: C:\Users\Dani\Desktop\act_digital_challenge\src\graph\guards.py
+# hypothesis_version: 6.151.9
+
+[0.35, 'BLOCKED', 'DIRECT', 'RAG', 'SPECIALIST', 'answer', 'compliance', 'decision', 'grounding_passed', 'mode', 'rag', 'retrieval_scores', 'retry_count', 'route']

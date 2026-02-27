@@ -1,4 +1,5 @@
 """Unit tests for GroundingCheckNode."""
+
 import pytest
 
 from src.graph.state import CitationEntry
@@ -42,6 +43,7 @@ def mock_grounding_checker_pass():
     class Mock:
         def check_grounding(self, draft, context_blob):
             return True, [], 0.0
+
     return Mock()
 
 
@@ -50,6 +52,7 @@ def mock_grounding_checker_fail():
     class Mock:
         def check_grounding(self, draft, context_blob):
             return False, ["Unsupported claim"], 0.5
+
     return Mock()
 
 
@@ -58,7 +61,9 @@ def mock_telemetry():
     class Mock:
         def start_span(self, node_name, request_id):
             return {"node": node_name, "request_id": request_id, "start": __import__("time").time()}
+
         def end_span(self, span, status): ...
+
     return Mock()
 
 
@@ -83,6 +88,7 @@ def test_grounding_check_appends_safety_notes(state_with_draft_and_rag, mock_tel
     class Mock:
         def check_grounding(self, draft, context_blob):
             return False, ["Note A", "Note B"], 0.4
+
     out = grounding_check(state_with_draft_and_rag, Mock(), mock_telemetry)
     notes = out["answer"].get("safety_notes") or []
     assert "Note A" in notes and "Note B" in notes

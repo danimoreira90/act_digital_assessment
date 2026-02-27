@@ -1,4 +1,5 @@
 """Unit tests for RefusalGenerator."""
+
 import pytest
 
 from src.services.prompt_registry import PromptRegistry

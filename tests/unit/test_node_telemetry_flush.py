@@ -1,4 +1,5 @@
 """Unit tests for TelemetryFlushNode."""
+
 import pytest
 
 from src.nodes.telemetry_flush import telemetry_flush
@@ -8,9 +9,11 @@ from tests.conftest import make_state
 @pytest.fixture
 def mock_telemetry():
     flushed = []
+
     class Mock:
         def flush(self, state):
             flushed.append(state)
+
     m = Mock()
     m.flushed = flushed
     return m

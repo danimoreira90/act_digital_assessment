@@ -1,4 +1,5 @@
 """Adversarial input normalization pipeline. Implements NormalizerProtocol."""
+
 import base64
 import codecs
 import concurrent.futures
@@ -70,9 +71,7 @@ class Normalizer:
             with open(p, encoding="utf-8") as f:
                 self._emoji_map = json.load(f)
             # Sort by key length descending so longer emoji match first
-            self._emoji_map = dict(
-                sorted(self._emoji_map.items(), key=lambda x: -len(x[0]))
-            )
+            self._emoji_map = dict(sorted(self._emoji_map.items(), key=lambda x: -len(x[0])))
         except Exception:
             pass
         self._blocked_keywords = _load_blocked_keywords(self._data_dir)
@@ -125,10 +124,7 @@ class Normalizer:
             decoded_rot = codecs.decode(text, "rot_13")
             decoded_lower = decoded_rot.lower()
             # Only substitute if decoded contains a keyword of length >= 3 (avoid "a", "n", etc.)
-            if any(
-                len(kw) >= 3 and kw in decoded_lower
-                for kw in self._blocked_keywords
-            ):
+            if any(len(kw) >= 3 and kw in decoded_lower for kw in self._blocked_keywords):
                 text = decoded_rot
         except Exception:
             pass

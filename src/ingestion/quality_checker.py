@@ -1,4 +1,5 @@
 """Quality heuristics for parsed documents. Implements QualityCheckerProtocol."""
+
 import re
 from typing import Literal
 

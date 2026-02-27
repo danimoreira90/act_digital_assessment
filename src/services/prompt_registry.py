@@ -1,4 +1,5 @@
 """Loads versioned prompt templates from files. PromptRegistryProtocol."""
+
 import contextlib
 from pathlib import Path
 from string import Template

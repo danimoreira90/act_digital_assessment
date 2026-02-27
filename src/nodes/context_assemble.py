@@ -1,4 +1,5 @@
 """ContextAssembleNode: builds prompt-ready context blob from retrieved chunks."""
+
 import time
 from typing import Any
 

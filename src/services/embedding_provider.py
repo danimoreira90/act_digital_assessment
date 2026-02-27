@@ -1,4 +1,5 @@
 """Sentence-transformers embedding. Load model once. EmbeddingProviderProtocol."""
+
 from __future__ import annotations
 
 from sentence_transformers import SentenceTransformer
@@ -11,9 +12,7 @@ class EmbeddingProvider:
 
     def __init__(self, settings: Settings | None = None) -> None:
         self._settings = settings or Settings()
-        self._model: SentenceTransformer = SentenceTransformer(
-            self._settings.EMBEDDING_MODEL
-        )
+        self._model: SentenceTransformer = SentenceTransformer(self._settings.EMBEDDING_MODEL)
         self._dimension = self._settings.EMBEDDING_DIMENSION
 
     def embed_texts(self, texts: list[str]) -> list[list[float]]:

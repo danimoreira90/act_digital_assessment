@@ -1,4 +1,5 @@
 """RefusalNode: generates template-based refusal for blocked queries."""
+
 import time
 from typing import Any
 
