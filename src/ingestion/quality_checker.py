@@ -1,7 +1,7 @@
 """Quality heuristics for parsed documents. Implements QualityCheckerProtocol."""
 
 import re
-from typing import Literal
+from typing import Any, Literal
 
 MOJIBAKE_PATTERNS = [
     r"Ã[\x80-\xBF]",
@@ -18,7 +18,7 @@ MOJIBAKE_PATTERNS = [
 class QualityChecker:
     """Heuristics: min length, chars_per_page (PDF), mojibake, gibberish ratio. Section 11."""
 
-    def check(self, text: str, metadata: dict) -> Literal["good", "marginal", "poor"]:
+    def check(self, text: str, metadata: dict[str, Any]) -> Literal["good", "marginal", "poor"]:
         """Assess extraction quality."""
         if len(text.strip()) < 50:
             return "poor"

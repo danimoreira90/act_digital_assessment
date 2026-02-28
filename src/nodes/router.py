@@ -11,7 +11,7 @@ def router(
     state: GraphState,
     router_service: Any,
     telemetry: Any,
-) -> dict:
+) -> dict[str, Any]:
     """Reads: user_query_normalized, compliance. Writes: route, current_node, telemetry.timings.
     Returns partial dict only (P1).
     """

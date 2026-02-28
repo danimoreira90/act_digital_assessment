@@ -2,6 +2,7 @@
 
 import pickle
 from pathlib import Path
+from typing import Any
 
 from rank_bm25 import BM25Okapi
 
@@ -25,7 +26,7 @@ class BM25Index:
             self._bm25 = None
             self._chunk_ids = []
 
-    def rebuild(self, chunks: list[dict]) -> None:
+    def rebuild(self, chunks: list[dict[str, Any]]) -> None:
         """Rebuild index from all chunks. Persist to pickle."""
         if not chunks:
             self._bm25 = None

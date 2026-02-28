@@ -15,7 +15,7 @@ ABSTAIN_MESSAGE = (
 def abstain(
     state: GraphState,
     telemetry: Any,
-) -> dict:
+) -> dict[str, Any]:
     """Writes: answer.final, terminal_reason='abstained', current_node, telemetry."""
     request_id = state.get("request_id", "")
     span = telemetry.start_span(NODE_ABSTAIN, request_id)

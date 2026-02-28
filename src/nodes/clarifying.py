@@ -11,7 +11,7 @@ def ask_clarifying(
     state: GraphState,
     prompt_registry: Any,
     telemetry: Any,
-) -> dict:
+) -> dict[str, Any]:
     """Reads: user_query_normalized. Writes: answer.final, terminal_reason, node, telemetry."""
     request_id = state.get("request_id", "")
     span = telemetry.start_span(NODE_ASK_CLARIFYING, request_id)

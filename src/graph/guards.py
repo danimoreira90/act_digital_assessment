@@ -1,5 +1,7 @@
 """Edge guard functions — pure, no side effects. Return node name constants only (P13)."""
 
+from typing import cast
+
 from src.graph.constants import (
     NODE_ABSTAIN,
     NODE_ANSWER_DRAFT,
@@ -48,7 +50,7 @@ def retrieval_confidence(state: GraphState) -> str:
 
     scores = list(rag.get("retrieval_scores") or [])
     if not scores:
-        scores = [c.get("similarity", c.get("score", 0.0)) for c in chunks]
+        scores = [float(cast("float", c.get("similarity", c.get("score", 0.0)))) for c in chunks]
 
     max_score = max(scores) if scores else 0.0
 

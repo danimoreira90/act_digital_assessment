@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, cast
 
 if TYPE_CHECKING:
     from src.graph.state import RetrievedChunk
@@ -31,13 +31,13 @@ class RetrievalPipeline:
 
     def embed_query(self, query: str) -> list[float]:
         """Embed query for dense search."""
-        return self._embedding.embed_query(query)
+        return cast("list[float]", self._embedding.embed_query(query))
 
     def retrieve(
         self,
         query: str,
         top_k: int = 5,
-        filters: dict | None = None,
+        filters: dict[str, Any] | None = None,
         min_score: float = 0.0,
     ) -> list[RetrievedChunk]:
         """Dense search + BM25 + RRF; filter injection_risk; return top_k."""

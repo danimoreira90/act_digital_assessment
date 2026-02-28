@@ -12,7 +12,7 @@ def context_assemble(
     state: GraphState,
     telemetry: Any,
     max_tokens: int = 3000,
-) -> dict:
+) -> dict[str, Any]:
     """Reads: rag.retrieved_chunks. Writes: rag.context_blob, rag.citations, node, telemetry."""
     request_id = state.get("request_id", "")
     span = telemetry.start_span(NODE_CONTEXT_ASSEMBLE, request_id)
@@ -22,9 +22,9 @@ def context_assemble(
     duration_ms = (time.time() - span["start"]) * 1000
     telemetry.end_span(span, "SUCCESS")
 
-    rag = dict(rag)
-    rag["context_blob"] = blob
-    rag["citations"] = citations
+    rag_out: dict[str, Any] = dict(rag)
+    rag_out["context_blob"] = blob
+    rag_out["citations"] = citations
 
     timings = dict(state.get("telemetry", {}).get("timings", {}))
     timings[NODE_CONTEXT_ASSEMBLE] = round(duration_ms, 2)
@@ -32,7 +32,7 @@ def context_assemble(
     telemetry_state["timings"] = timings
 
     return {
-        "rag": rag,
+        "rag": rag_out,
         "current_node": NODE_CONTEXT_ASSEMBLE,
         "telemetry": telemetry_state,
     }

@@ -5,6 +5,7 @@ from __future__ import annotations
 import sqlite3
 from datetime import UTC
 from pathlib import Path
+from typing import Any
 
 _SCHEMA = """
 CREATE TABLE IF NOT EXISTS documents (
@@ -48,7 +49,7 @@ class IndexManager:
             ).fetchone()
         if row is None:
             return True
-        return row["doc_hash"] != doc_hash
+        return bool(row["doc_hash"] != doc_hash)
 
     def record_ingestion(
         self,
@@ -87,7 +88,7 @@ class IndexManager:
                 ),
             )
 
-    def get_all_indexed(self) -> list[dict]:
+    def get_all_indexed(self) -> list[dict[str, Any]]:
         """SELECT * FROM documents WHERE status = 'indexed'."""
         with self._conn() as conn:
             conn.row_factory = sqlite3.Row

@@ -1,7 +1,7 @@
 """GroundingCheckNode: validates draft vs cited chunks. Pass/fail → grounding_passed, retries."""
 
 import time
-from typing import Any
+from typing import Any, cast
 
 from src.graph.constants import NODE_GROUNDING_CHECK
 from src.graph.state import GraphState
@@ -11,7 +11,7 @@ def grounding_check(
     state: GraphState,
     grounding_checker: Any,
     telemetry: Any,
-) -> dict:
+) -> dict[str, Any]:
     """Reads: draft, context_blob, citations. Writes: grounding_passed, safety_notes, retries."""
     request_id = state.get("request_id", "")
     span = telemetry.start_span(NODE_GROUNDING_CHECK, request_id)
@@ -30,13 +30,15 @@ def grounding_check(
     telemetry.end_span(span, "SUCCESS")
 
     answer["grounding_passed"] = passed
-    answer["safety_notes"] = list(answer.get("safety_notes", []) or []) + list(safety_notes)
+    answer["safety_notes"] = list(cast("list[str]", answer.get("safety_notes", []) or [])) + list(
+        safety_notes
+    )
 
     retry_count = int(state.get("retry_count", 0))
     if not passed:
         retry_count += 1
 
-    timings = dict(state.get("telemetry", {}).get("timings", {}))
+    timings = dict(cast("dict[str, Any]", (state.get("telemetry") or {}).get("timings", {})))
     timings[NODE_GROUNDING_CHECK] = round(duration_ms, 2)
     telemetry_state = dict(state.get("telemetry", {}))
     telemetry_state["timings"] = timings

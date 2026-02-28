@@ -51,33 +51,33 @@ def build_graph(container: Any) -> Any:
         return getattr(container, key, None)
 
     # Closure wrappers: inject services from container
-    def normalize_wrapper(state: GraphState) -> dict:
+    def normalize_wrapper(state: GraphState) -> dict[str, Any]:
         return normalize_input(state, get("normalizer"), get("telemetry"))
 
-    def compliance_wrapper(state: GraphState) -> dict:
+    def compliance_wrapper(state: GraphState) -> dict[str, Any]:
         return compliance_gate(state, get("compliance_classifier"), get("telemetry"))
 
-    def refusal_wrapper(state: GraphState) -> dict:
+    def refusal_wrapper(state: GraphState) -> dict[str, Any]:
         return refusal_node(state, get("refusal_generator"), get("telemetry"))
 
-    def router_wrapper(state: GraphState) -> dict:
+    def router_wrapper(state: GraphState) -> dict[str, Any]:
         return router(state, get("router_service"), get("telemetry"))
 
-    def rag_retrieve_wrapper(state: GraphState) -> dict:
+    def rag_retrieve_wrapper(state: GraphState) -> dict[str, Any]:
         return rag_retrieve(state, get("retrieval"), get("telemetry"))
 
-    def context_assemble_wrapper(state: GraphState) -> dict:
+    def context_assemble_wrapper(state: GraphState) -> dict[str, Any]:
         return context_assemble(state, get("telemetry"))
 
-    def answer_draft_wrapper(state: GraphState) -> dict:
+    def answer_draft_wrapper(state: GraphState) -> dict[str, Any]:
         return answer_draft(
             state, get("answer_generator"), get("prompt_registry"), get("telemetry")
         )
 
-    def grounding_check_wrapper(state: GraphState) -> dict:
+    def grounding_check_wrapper(state: GraphState) -> dict[str, Any]:
         return grounding_check(state, get("grounding_checker"), get("telemetry"))
 
-    def finalize_wrapper(state: GraphState) -> dict:
+    def finalize_wrapper(state: GraphState) -> dict[str, Any]:
         return finalize(
             state,
             get("compliance_classifier"),
@@ -85,16 +85,16 @@ def build_graph(container: Any) -> Any:
             get("telemetry"),
         )
 
-    def ask_clarifying_wrapper(state: GraphState) -> dict:
+    def ask_clarifying_wrapper(state: GraphState) -> dict[str, Any]:
         return ask_clarifying(state, get("prompt_registry"), get("telemetry"))
 
-    def abstain_wrapper(state: GraphState) -> dict:
+    def abstain_wrapper(state: GraphState) -> dict[str, Any]:
         return abstain(state, get("telemetry"))
 
-    def specialist_wrapper(state: GraphState) -> dict:
+    def specialist_wrapper(state: GraphState) -> dict[str, Any]:
         return specialist(state, get("answer_generator"), get("prompt_registry"), get("telemetry"))
 
-    def telemetry_wrapper(state: GraphState) -> dict:
+    def telemetry_wrapper(state: GraphState) -> dict[str, Any]:
         return telemetry_flush(state, get("telemetry"))
 
     graph = StateGraph(GraphState)

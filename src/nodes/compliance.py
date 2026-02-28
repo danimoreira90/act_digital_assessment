@@ -21,7 +21,7 @@ def compliance_gate(
     state: GraphState,
     classifier: Any,
     telemetry: Any,
-) -> dict:
+) -> dict[str, Any]:
     """Reads: user_query_normalized, language_detected. Writes: compliance, current_node, telemetry.
     On exception → BLOCKED (fail-safe). Returns partial dict only (P1).
     """

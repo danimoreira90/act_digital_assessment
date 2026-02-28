@@ -5,6 +5,10 @@ from __future__ import annotations
 import traceback
 import uuid
 from contextlib import asynccontextmanager
+from typing import TYPE_CHECKING, Any, cast
+
+if TYPE_CHECKING:
+    from collections.abc import AsyncIterator
 
 import structlog
 from fastapi import FastAPI
@@ -41,14 +45,14 @@ class QueryResponse(BaseModel):
 
     request_id: str
     answer: str
-    citations: list[dict] = []
+    citations: list[dict[str, Any]] = []
     route_mode: str
     terminal_reason: str
     safety_notes: list[str] = []
 
 
 @asynccontextmanager
-async def lifespan(app: FastAPI):
+async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     """Create container and compiled graph once at startup."""
     container = ServiceContainer(Settings())
     graph = build_graph(container)
@@ -61,7 +65,7 @@ app = FastAPI(title="Multi-Agent Assistant", lifespan=lifespan)
 
 
 @app.get("/health")
-def health() -> dict:
+def health() -> dict[str, Any]:
     """Health check."""
     return {"status": "ok"}
 
@@ -88,8 +92,8 @@ def query_endpoint(request: QueryRequest) -> QueryResponse:
             terminal_reason="error",
             safety_notes=[],
         )
-    answer = result.get("answer") or {}
-    route = result.get("route") or {}
+    answer = cast("dict[str, Any]", result.get("answer") or {})
+    route = cast("dict[str, Any]", result.get("route") or {})
     return QueryResponse(
         request_id=request_id,
         answer=answer.get("final", ""),

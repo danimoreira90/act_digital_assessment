@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 if TYPE_CHECKING:
     from src.graph.state import CitationEntry
@@ -11,9 +11,9 @@ if TYPE_CHECKING:
 class AnswerGenerator:
     """Uses LLM client and prompt registry. Timeout/retry handled by LLM client."""
 
-    def __init__(self, prompt_registry: object, llm_client: object) -> None:
-        self._registry = prompt_registry
-        self._llm = llm_client
+    def __init__(self, prompt_registry: Any, llm_client: Any) -> None:
+        self._registry: Any = prompt_registry
+        self._llm: Any = llm_client
 
     def generate_direct(self, query: str, system_prompt: str) -> str:
         """Generate direct answer (no RAG context)."""

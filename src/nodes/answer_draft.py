@@ -13,7 +13,7 @@ def answer_draft(
     answer_generator: Any,
     prompt_registry: Any,
     telemetry: Any,
-) -> dict:
+) -> dict[str, Any]:
     """Reads: user_query_normalized, route, rag. Writes: answer.draft, agent_calls, telemetry.
     Returns partial dict only (P1).
     """

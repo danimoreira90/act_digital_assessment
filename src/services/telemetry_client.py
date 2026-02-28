@@ -54,7 +54,7 @@ class TelemetryClient:
         except Exception:
             pass
 
-    def emit_metric(self, name: str, value: float, tags: dict) -> None:
+    def emit_metric(self, name: str, value: float, tags: dict[str, Any]) -> None:
         """Emit a single metric. Never raises."""
         with contextlib.suppress(Exception):
             logger.info("metric", name=name, value=value, **tags)

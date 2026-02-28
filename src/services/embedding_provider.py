@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from typing import cast
+
 from sentence_transformers import SentenceTransformer
 
 from src.config import Settings
@@ -25,7 +27,7 @@ class EmbeddingProvider:
     def embed_query(self, query: str) -> list[float]:
         """Embed a single query."""
         v = self._model.encode([query])
-        return v[0].tolist()
+        return cast("list[float]", v[0].tolist())
 
     @property
     def dimension(self) -> int:

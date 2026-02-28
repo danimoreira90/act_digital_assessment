@@ -1,7 +1,7 @@
 """FinalizeAnswerNode: formats final answer, citations, and output compliance scan."""
 
 import time
-from typing import Any
+from typing import Any, cast
 
 from src.graph.constants import NODE_FINALIZE
 from src.graph.state import GraphState
@@ -12,7 +12,7 @@ def finalize(
     compliance_classifier: Any,
     refusal_generator: Any,
     telemetry: Any,
-) -> dict:
+) -> dict[str, Any]:
     """Reads: answer, rag.citations, route. Writes: answer.final, answer.citations,
     terminal_reason='completed', current_node, telemetry.
     Runs output compliance scan (Layer 1); if BLOCKED, replaces with generic refusal.
@@ -24,12 +24,12 @@ def finalize(
     draft = answer.get("draft", "") or ""
     route = state.get("route", {}) or {}
     rag = state.get("rag", {}) or {}
-    citations = list(rag.get("citations", []) or [])
-    safety_notes = list(answer.get("safety_notes", []) or [])
+    citations = list(cast("list[Any]", rag.get("citations", []) or []))
+    safety_notes = list(cast("list[str]", answer.get("safety_notes", []) or []))
 
     # 1) Base final text: draft (RAG citations formatted below if needed)
     final_text = draft
-    final_citations: list[dict] = list(answer.get("citations", []) or [])
+    final_citations = list(cast("list[Any]", answer.get("citations", []) or []))
 
     if route.get("mode") == "RAG" and citations:
         # Format citations in output (e.g. keep [1], [2] refs in text; citations list for metadata)
@@ -61,7 +61,9 @@ def finalize(
 
     # 4) Append safety_notes to response if any
     if safety_notes:
-        final_text = final_text.rstrip() + "\n\n" + "\n".join("- " + n for n in safety_notes)
+        final_text = (
+            str(final_text).rstrip() + "\n\n" + "\n".join("- " + str(n) for n in safety_notes)
+        )
 
     answer["final"] = final_text
     answer["citations"] = final_citations

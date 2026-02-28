@@ -26,14 +26,14 @@ class MetadataEnricher:
 
     def enrich(
         self,
-        raw_chunks: list[dict],
+        raw_chunks: list[dict[str, Any]],
         doc_id: str,
         source_path: str,
         source_format: str,
         doc_hash: str,
         quality_flag: str,
         injection_scanner: Any,
-    ) -> list[dict]:
+    ) -> list[dict[str, Any]]:
         """Return list of {text, metadata: ChunkMetadata}."""
         result = []
         total = len(raw_chunks)
@@ -55,7 +55,7 @@ class MetadataEnricher:
                     policy_tags.append(tag)
             injection_risk = injection_scanner.scan(text)
             created_at = datetime.now(UTC).isoformat()
-            metadata: dict = {
+            metadata: dict[str, Any] = {
                 "doc_id": doc_id,
                 "chunk_id": chunk_id,
                 "source_path": source_path,

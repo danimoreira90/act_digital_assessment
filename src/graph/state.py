@@ -5,7 +5,7 @@ Mirrors docs/contracts/interfaces.py. All nodes read/write only their declared f
 
 from __future__ import annotations
 
-from typing import Literal, TypedDict
+from typing import Any, Literal, TypedDict
 
 
 class ComplianceResult(TypedDict):
@@ -36,7 +36,7 @@ class RetrievedChunk(TypedDict):
     heading: str | None
     text: str
     score: float
-    metadata: dict
+    metadata: dict[str, Any]
 
 
 class CitationEntry(TypedDict):
@@ -54,7 +54,7 @@ class RAGState(TypedDict):
     """RAG pipeline state accumulated across nodes."""
 
     query: str
-    filters: dict
+    filters: dict[str, Any]
     retrieved_chunks: list[RetrievedChunk]
     retrieval_scores: list[float]
     context_blob: str
@@ -66,8 +66,8 @@ class AgentCall(TypedDict):
 
     agent_name: str
     tool_name: str
-    inputs: dict
-    outputs: dict
+    inputs: dict[str, Any]
+    outputs: dict[str, Any]
     started_at: str
     ended_at: str
     status: Literal["SUCCESS", "FAILURE", "TIMEOUT"]
@@ -79,7 +79,7 @@ class AnswerState(TypedDict):
     draft: str
     final: str
     safety_notes: list[str]
-    citations: list[dict]
+    citations: list[dict[str, Any]]
     grounding_passed: bool
 
 
@@ -89,7 +89,7 @@ class TelemetryState(TypedDict):
     timings: dict[str, float]
     token_usage_est: dict[str, int]
     cost_est: float
-    errors: list[dict]
+    errors: list[dict[str, Any]]
 
 
 class GraphState(TypedDict):

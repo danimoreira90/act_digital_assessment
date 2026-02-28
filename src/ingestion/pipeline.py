@@ -48,7 +48,7 @@ class IngestionPipeline:
         self._index = index_manager
         self._bm25 = bm25_index
         self._collection = collection_name
-        self._all_indexed_chunks: list[dict] = []
+        self._all_indexed_chunks: list[dict[str, Any]] = []
 
     def ingest_file(self, file_path: str) -> tuple[bool, str]:
         """Ingest one file. Returns (success, message)."""
@@ -80,7 +80,7 @@ class IngestionPipeline:
             self._index.record_ingestion(doc_id, source_path, doc_hash, 0, "indexed")
             return True, "indexed 0 (all filtered)"
         vectors = self._embedding.embed_texts([c["text"] for c in to_index])
-        points = []
+        points: list[Any] = []
         for chunk, vec in zip(to_index, vectors, strict=False):
             cid = chunk["metadata"]["chunk_id"]
             payload = {**chunk["metadata"], "text": chunk["text"]}

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+from typing import Any
 
 from src.config import Settings
 from src.services.answer_generator import AnswerGenerator
@@ -21,7 +22,7 @@ from src.services.telemetry_client import TelemetryClient
 class _StubRetrieval:
     """Stub when Qdrant/Embedding unavailable. Returns empty list."""
 
-    def retrieve(self, query: str, top_k: int = 5, **kwargs: object) -> list:
+    def retrieve(self, query: str, top_k: int = 5, **kwargs: object) -> list[dict[str, Any]]:
         return []
 
 
@@ -32,10 +33,10 @@ class ServiceContainer:
         self,
         settings: Settings | None = None,
         *,
-        llm_client_override=None,
-        embedding_provider_override=None,
-        qdrant_client_override=None,
-        retrieval_override=None,
+        llm_client_override: Any = None,
+        embedding_provider_override: Any = None,
+        qdrant_client_override: Any = None,
+        retrieval_override: Any = None,
     ) -> None:
         self._settings = settings or Settings()
         s = self._settings

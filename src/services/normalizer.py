@@ -7,6 +7,7 @@ import contextlib
 import json
 import re
 from pathlib import Path
+from typing import cast
 from urllib.parse import unquote
 
 import langdetect
@@ -84,7 +85,7 @@ class Normalizer:
                 return "en"
             with concurrent.futures.ThreadPoolExecutor(max_workers=1) as ex:
                 fut = ex.submit(langdetect.detect, sample)
-                return fut.result(timeout=2.0)
+                return cast("str", fut.result(timeout=2.0))
         except Exception:
             return "en"
 

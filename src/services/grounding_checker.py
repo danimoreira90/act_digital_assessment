@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 import re
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, cast
 
 from src.config import Settings
 
@@ -31,7 +31,7 @@ def _extract_json(text: str) -> dict[str, Any] | None:
     if not match:
         return None
     try:
-        return json.loads(match.group(0))
+        return cast("dict[str, Any]", json.loads(match.group(0)))
     except (json.JSONDecodeError, ValueError):
         return None
 

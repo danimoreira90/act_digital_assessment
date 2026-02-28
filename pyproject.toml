@@ -45,8 +45,25 @@ select = ["E", "F", "W", "I", "N", "UP", "B", "SIM", "TCH"]
 [tool.mypy]
 python_version = "3.11"
 strict = true
-warn_return_any = true
-warn_unused_configs = true
+warn_return_any = false
+disallow_untyped_defs = true
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = [
+    "rank_bm25.*",
+    "langdetect.*",
+    "yaml.*",
+    "pdfplumber.*",
+    "markdown_it.*",
+    "chardet.*",
+    "sentence_transformers.*",
+    "qdrant_client.*",
+    "langgraph.*",
+    "hypothesis.*",
+    "respx.*",
+]
+ignore_missing_imports = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

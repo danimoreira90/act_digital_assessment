@@ -11,7 +11,7 @@ def normalize_input(
     state: GraphState,
     normalizer: Any,
     telemetry: Any,
-) -> dict:
+) -> dict[str, Any]:
     """Reads: user_query_raw. Writes: normalized, language, node, telemetry. P1."""
     request_id = state.get("request_id", "")
     span = telemetry.start_span(NODE_NORMALIZE, request_id)

@@ -11,7 +11,7 @@ def refusal_node(
     state: GraphState,
     refusal_gen: Any,
     telemetry: Any,
-) -> dict:
+) -> dict[str, Any]:
     """Reads: compliance.categories. Writes: answer.final, terminal_reason, node. P1."""
     request_id = state.get("request_id", "")
     span = telemetry.start_span(NODE_REFUSAL, request_id)

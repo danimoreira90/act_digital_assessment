@@ -13,7 +13,7 @@ def specialist(
     answer_generator: Any,
     prompt_registry: Any,
     telemetry: Any,
-) -> dict:
+) -> dict[str, Any]:
     """Reads: user_query_normalized, route. Writes: draft, agent_calls, telemetry. MVP direct."""
     request_id = state.get("request_id", "")
     span = telemetry.start_span(NODE_SPECIALIST, request_id)

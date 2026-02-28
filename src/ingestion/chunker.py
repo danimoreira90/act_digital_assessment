@@ -1,6 +1,7 @@
 """Recursive chunker: heading → paragraph → sentence → token limit. ChunkerProtocol."""
 
 import re
+from typing import Any
 
 
 def _token_count(text: str) -> int:
@@ -44,11 +45,11 @@ class TextChunker:
         self.overlap = overlap
         self.tolerance = 10
 
-    def chunk(self, text: str, metadata: dict) -> list[dict]:
+    def chunk(self, text: str, metadata: dict[str, Any]) -> list[dict[str, Any]]:
         """Split text into chunks. Returns list of {"text": str, "metadata": dict}."""
         if not text or not text.strip():
             return []
-        chunks: list[dict] = []
+        chunks: list[dict[str, Any]] = []
         # Level 1: by heading
         blocks = _split_by_heading(text)
         for block in blocks:
@@ -57,7 +58,13 @@ class TextChunker:
             self._chunk_recursive(text.strip(), metadata, chunks, depth="paragraph")
         return chunks
 
-    def _chunk_recursive(self, block: str, meta: dict, chunks: list[dict], depth: str) -> None:
+    def _chunk_recursive(
+        self,
+        block: str,
+        meta: dict[str, Any],
+        chunks: list[dict[str, Any]],
+        depth: str,
+    ) -> None:
         if _token_count(block) <= self.chunk_size + self.tolerance:
             m = {**meta, "heading": _first_line(block) or None}
             chunks.append({"text": block, "metadata": m})
@@ -76,7 +83,7 @@ class TextChunker:
                 for sub in _split_to_token_limit(block, self.chunk_size, self.overlap):
                     chunks.append({"text": sub, "metadata": {**meta}})
                 return
-            current = []
+            current: list[str] = []
             current_tokens = 0
             for sent in parts:
                 n = _token_count(sent)
