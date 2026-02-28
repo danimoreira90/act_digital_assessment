@@ -1,6 +1,9 @@
 # Fast eval config for CI — subset of full config
 version: "1.0"
 
+# Skip RAG items in CI (no Qdrant/embeddings/real LLM)
+skip_rag: true
+
 datasets:
   compliance: "evals/datasets/seed_compliance.jsonl"
 

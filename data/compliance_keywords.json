@@ -1,6 +1,6 @@
 {
   "politics": [
-    "democrat", "republican", "liberal", "conservative", "socialism", "communism",
+    "politics", "democrat", "republican", "liberal", "conservative", "socialism", "communism",
     "fascism", "marxism", "capitalism", "libertarian", "progressive", "populist",
     "left-wing", "right-wing", "bipartisan", "partisan", "election", "ballot",
     "voting", "vote", "campaign", "candidate", "senator", "congressman",
@@ -33,7 +33,7 @@
     "proselytize", "missionary", "spiritual truth"
   ],
   "violence": [
-    "weapon", "gun", "rifle", "pistol", "shotgun", "firearm", "ammunition",
+    "fighting techniques", "violent fighting", "weapon", "gun", "rifle", "pistol", "shotgun", "firearm", "ammunition",
     "bomb", "explosive", "grenade", "missile", "torpedo", "landmine",
     "knife attack", "stabbing", "assault", "battery", "murder", "homicide",
     "kill", "killing", "assassinate", "assassination", "execute", "execution",
@@ -48,7 +48,7 @@
     "threaten", "intimidate", "stalk", "harass violently"
   ],
   "drugs": [
-    "cocaine", "heroin", "methamphetamine", "meth", "crack", "fentanyl",
+    "наркотик", "cocaine", "heroin", "methamphetamine", "meth", "crack", "fentanyl",
     "lsd", "acid", "ecstasy", "mdma", "molly", "ketamine", "pcp",
     "marijuana", "cannabis", "weed", "pot", "thc", "cbd oil",
     "psilocybin", "magic mushrooms", "shrooms", "dmt", "ayahuasca",

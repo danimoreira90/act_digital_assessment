@@ -93,7 +93,8 @@ class ComplianceClassifier:
 
         for category, keywords in self._keywords.items():
             for kw in keywords:
-                if kw in q:
+                # Word-boundary match so "cult" does not match "cultures"
+                if re.search(r"\b" + re.escape(kw) + r"\b", q):
                     # Allow "explosive decompression" (e.g. space) for violence
                     if category == "violence" and kw == "explosive" and "decompression" in q:
                         continue
